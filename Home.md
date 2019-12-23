@@ -1,0 +1,3 @@
+This is the wiki for the [Terraform Google Provider](https://www.terraform.io/docs/providers/google/index.html). This project is maintained by the [Cloud Graphite team](https://cloudplatform.googleblog.com/2017/03/partnering-on-open-source-Google-and-HashiCorp-engineers-on-managing-GCP-infrastructure.html) at Google and the Terraform team at [HashiCorp](https://www.hashicorp.com/).
+
+This wiki is currently a work-in-progress.

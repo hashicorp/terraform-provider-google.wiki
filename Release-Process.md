@@ -1,0 +1,1 @@
+The `google` and `google-beta` providers release new minor versions approximately once a week, and major versions approximately once a year. Patch releases are created on an as-needed basis for emergency bugfixes (such as if a popular resource has become unusable in a minor version). The `google` and `google-beta` provider versions are kept in sync.

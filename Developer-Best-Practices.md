@@ -4,6 +4,7 @@ Contents
 
 * [Self Links, Names, and IDs](#self-links-names-and-ids)
 * [Default values](#default-values)
+  * [Defaults that aren't returned by the API](#defaults-that-arent-returned-by-the-api)
   * [Optional+Computed lists of objects](#optionalcomputed-lists-of-objects)
 * [Tests](#tests)
   * [Acceptance Tests](#acceptance-tests)
@@ -33,6 +34,10 @@ We have three options for how to handle fields that have default values that are
 * **Set a default value in the schema**: This allows users to see in their `terraform plan` exactly what will be created, and thus is the preferred option when possible. As of now, [lists, sets, and nested objects cannot use schema-side defaults](https://github.com/hashicorp/terraform-plugin-sdk/issues/142) (though primitive fields within nested objects can). Using this does mean that our resource code gets out-of-date when API-side defaults change, but it also means that we get to control when they change on the resource.
 * **Set the field as Optional+Computed**: This is handy when a field, if unset, will have a value returned by the API, but we don't know what that value is. This option is also necessary for data types that can't use schema-side defaults.
 * **Make the field required**: If setting a default for a field would mean that it is possible for a user to set an empty block, we should instead make the field required, even if it isn't required by the API.
+
+### Defaults that aren't returned by the API
+
+Some resources have fields that when set to their default value are not returned by the API. If a field has a default that is set in the schema, but the API does not return it when set to that value, make sure it gets set in state by using the [default_if_empty](https://github.com/GoogleCloudPlatform/magic-modules/blob/master/templates/terraform/custom_flatten/default_if_empty.erb) flattener for generated resources (and something similar for hand-written ones).
 
 ### Optional+Computed lists of objects
 

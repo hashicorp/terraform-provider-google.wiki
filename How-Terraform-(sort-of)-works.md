@@ -68,7 +68,15 @@ As highlighted above, you've got a number of tools to modify a user's config and
 
 Finally, CustomizeDiff is incredibly powerful, effectively allowing the provider to perform arbitrary transformations. It's somewhat dangerous to use, as it's very easy to make a transformation that Terraform Core will reject. Based on that, other more focused tools should be preferred. These are some cases where CustomizeDiff can solve otherwise unsolvable problems:
 
-...
+* Conditionally setting fields as `ForceNew` to indicate the resource should be recreated. For example, allowing disks to size up but not down.
+
+* Adding custom error messages.
+  * For example, App Engine applications can't be moved once created. Instead of an erroneous `ForceNew`, TPG returns an error if a user attempts to move one.
+  * Complex validations. For example, asserting that one value must not be greater than another or that if one field is set, another must be.
+
+* Adding conditional defaults based on the value of another field.
+
+* Rewriting the planned new state for a value. For example, reordering a list to match the prior state when possible.
 
 # Complications
 

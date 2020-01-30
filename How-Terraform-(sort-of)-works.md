@@ -1,0 +1,57 @@
+This document is written for provider developers on TPG. It's both incomplete and inaccurate. However, it's a useful model for explaining interactions between Terraform Core and the Terraform Plugin SDK. Particularly, the [Resource Instance Change Lifecycle](https://github.com/hashicorp/terraform/blob/master/docs/resource-instance-change-lifecycle.md) document is a great summary of how the Terraform binary ("Core") understands interactions (most of the state terms are drawn from there), but doesn't map well to the SDK's provider framework that we use.
+
+This model will freely cross between Core and the SDK- the goal is to map what users see to what developers write, not to explain the protocol, Core, or SDK accurately.
+
+# Terraform Commands and Core
+
+Terraform users will generally use five commands to interact with Terraform: `terraform apply`, `terraform plan`, `terraform import`, `terraform refresh`, and `terraform destroy`. In addition, they'll have a statefile in their current directory (`terraform.tfstate` generally) and 1+ config files like `main.tf`. Prior to any command, Terraform will perform a validation step where it calls `ValidateFunc`s directly on the raw values written in a user's config. If values are "unknown", such as values drawn from an interpolation, they're not validated.
+
+Each of those 5 user-facing commands are roughly made up of some combination of two actions- "refresh" and "apply". A refresh is when Terraform finds the current state of a resource from the API and keeps track of it as the "prior state". It knows what to look for based on the statefile. For most providers that's using the `id`, however in TPG we tend to draw directly from fields like `project` and `name`. An apply is when Terraform performs the appropriate actions to bring the resource from it's prior state to a new state, "planned new state". The real state at the end of an apply is called a "new state".
+
+We can model those 5 commands with apply and refresh like the following:
+
+* `terraform refresh` performs a refresh, writing the prior state into the statefile, replacing the old contents
+
+* `terraform import` writes the supplied id into the statefile and then performs a refresh, writing the prior state into the statefile
+
+* `terraform plan` performs a refresh, and compares the prior state to the "proposed new state" to create the planned new state. It displays the difference between the prior state and planned new state to the user
+
+* `terraform apply` implicitly performs `terraform plan`. If the user approves the change, it performs an apply.
+
+* `terraform destroy` is a convenient way to call `terraform apply` where the "proposed new state" is empty (indicating that the resource should be deleted)
+
+It's clear how Terraform uses the statefile- it's roughly a serialized state. However, the user's config isn't consumed directly.  Instead, Terraform uses that to build the proposed new state. To do so, Terraform copies config values directly into the proposed state and copies `Computed` values from the prior state (when not present there, they get the special value "unknown"). Any other values are assumed to have the corresponding zero value for their type (`""`, `0`, `false`, etc.) `Optional+Computed` values are treated like a `Computed` value when unset, and a normal value when set.
+
+// TODO: Add example
+
+It's also worth noting that any time Terraform creates a state, it will run `StateFunc` functions on each field if there are any, allowing the state to be modified. They allow us to modify values in the state, but they only have access to that single field's value. In practice we don't use them much.
+
+## Apply
+
+During Apply, Terraform assumes that the planned new state and new state are identical by default. The `ResourceData` `d` has a few different meanings depending on the CRUD method.
+
+* In Create, `d.Get` draws from the planned new state and `d.Set` sets the new state
+
+* In Delete, `d.Get` draws from the prior state
+
+* In Update, `d.Get` draws from the planned new state, `d.GetChange` from (prior state, planned new state). `d.Set` sets the new state
+
+Otherwise, Apply isn't very exciting- Terraform calls the appropriate provider methods.
+
+## Planned New State
+
+During `terraform plan`, the planned new state is created and then diffed against the prior state to show a diff to the user. During an apply, the planned new state is the desired state for the resource to reach.
+
+During `terraform plan`, the planned new state is created by:
+
+1. Filling in unset values in the proposed new state that have a `Default` with that value.
+1. Running `CustomizeDiff`
+1. Running `DiffSuppressFunc`s (DSFs)
+
+DSFs were added to the provider SDK before CD. They're very constrained, and can only see the value of the current field (or subfields if that field is a block). They can return `true` to indicate that both values for the field are identical. If they are, Terraform discards the proposed new state's value, and replaces it with the prior state's value.
+
+`CustomizeDiff` is much more flexible. The `ResourceDiff` `diff` is available, which is roughly a superset of `d`. In addition to `d`'s ability to read a whole resource state, `diff` can modify the planned new state, `diff` return errors, and clear the diffs on fields like a DSF. In theory, `ValidateFunc` `DiffSuppressFunc`, `Default` could all be implemented in terms of CustomizeDiff.
+
+# Provider Developer's Toolbox
+
+# Complications

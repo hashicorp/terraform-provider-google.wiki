@@ -16,7 +16,7 @@ The `google` and `google-beta` providers release new minor versions approximatel
 1. Team members need to be consulted to make sure everyone knows what’s going out as part of the release and can object if something they need in a release isn’t included, or if something that’s not ready to go out is about to
     * This looks like sharing the branches that are going to be released with the team. Posting links to them in Slack
 1. The CHANGELOG needs to be generated for TPG and TPGB
-    * go get github.com/paultyng/changelog-gen
+    * go get github.com/paultyng/changelog-gen@master
 changelog-gen -owner terraform-providers \
  -repo terraform-provider-google # or beta \
 -changelog /path/to/magic-modules/repo/.ci/changelog.tmpl \

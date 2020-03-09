@@ -39,3 +39,32 @@ $COMMIT_SHA_OF_LAST_COMMIT_IN_CURRENT_RELEASE`
 
 1. Starting a build with the correct parameters
 1. Copy the updated CHANGELOG sections from the release branches to master for TPG/TPGB (must be done after the release is complete)
+
+# Backports
+
+## When to backport
+
+Given an out-of-band change to the API that causes issues for users of old TPG releases, we're able to release backports with cherry-picked changes into past major release series (`1.X`, `2.X`, etc.). However, there are significant downsides to backports and we want to use them only when necessary.
+
+* Users using backports in `N.X` will need to upgrade to `N+1.Y`, where `Y` is the minor/patch version that the change was introduced.
+    * Massive jumps _should_ be safe, but we've experienced in practice that there are often minor incompatibilities that can accumulate within a release. While going from `X.Y` -> `X.Y+1` is almost always safe, jumping directly to `X.Y+10` occasionally isn't.
+* Users may demand backports for issues impacting them specifically
+* Backports may cause users to stay on old major release series for longer. They aren't tested against the API after a new major series is cut, and users will miss out on preventative fixes, new features etc.
+
+Releasing a backport immediately before another major release is especially dangerous, as it may cause users to stay 2 major releases behind HEAD. As such, we should consider these criteria when cutting one:
+
+* When was the last major release?
+    * ~6 months after a release is probably sufficient time for users to have upgraded, and leaves a window until our next major release.
+* What is the issue? Is there a workaround?
+    * Failures in `Read` cause users to be completely unable to work with a resource, including verifying that their current config is stable to upgrade.
+    * Crashes, particularly in `Read`, are even worse. They cause the provider to be unable to be used on entire configs without `target`.
+* How cleanly will the backport apply?
+    * Resources like GKE may have drifted significantly since the last major version. If the backport behaves subtly differently than the code @ HEAD, users may have *no* viable alternative.
+
+## Cutting a backport
+
+1. Create a `release-X.Y.Z+1` based off the last release in the major release series.
+2. Apply the backported commit with `git cherry-pick {{SHA}}` based off of the merged commit on `master`.
+3. Add an appropriate changelog. Add a note including which future release includes the fix. eg: `2.20.3 is a backport release, and some changes will not appear in 3.X series releases until 3.11.0.`.
+4. Update the upgrade guide for that release with the same note.
+5. Release as normal, taking note of any build settings that may need to be changed such as protocol compatibility.

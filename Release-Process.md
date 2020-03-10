@@ -46,10 +46,10 @@ $COMMIT_SHA_OF_LAST_COMMIT_IN_CURRENT_RELEASE`
 
 Given an out-of-band change to the API that causes issues for users of old TPG releases, we're able to release backports with cherry-picked changes into past major release series (`1.X`, `2.X`, etc.). However, there are significant downsides to backports and we want to use them only when necessary.
 
-* Users using backports in `N.X` will need to upgrade to `N+1.Y`, where `Y` is the minor/patch version that the change was introduced.
+* "Users using backports in N.X who wish to upgrade to the next major release series will need to upgrade to to `N+1.Y`, where `Y` is the minor/patch version that the change was introduced.
     * Massive jumps _should_ be safe, but we've experienced in practice that there are often minor incompatibilities that can accumulate within a release. While going from `X.Y` -> `X.Y+1` is almost always safe, jumping directly to `X.Y+10` occasionally isn't.
 * Users may demand backports for issues impacting them specifically
-* Backports may cause users to stay on old major release series for longer. They aren't tested against the API after a new major series is cut, and users will miss out on preventative fixes, new features etc.
+* Backports may cause users to stay on old major release series for longer. We don't run integration tests using old versions so they may behave unexpectedly as the API changes underneath them, particularly as defaults are added/changed or new fields added to existing nested objects. Additionally users will miss out on preventative fixes, new features, etc.
 
 Releasing a backport immediately before another major release is especially dangerous, as it may cause users to stay 2 major releases behind HEAD. As such, we should consider these criteria when cutting one:
 

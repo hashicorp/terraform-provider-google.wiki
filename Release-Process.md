@@ -12,33 +12,50 @@ The `google` and `google-beta` providers release new minor versions approximatel
     * The default reaction to a test failure should be to revert the PR responsible for that change, rather than allowing it to block the release.
 1. release-X.Y.Z branches need to be created from the commits those test runs ran with and pushed to terraform-provider-google and terraform-provider-google-beta
     * To find the commit a test run ran with, open the test run in TeamCity, choose the Parameters tab, scroll down to Actual Parameters on Agent, and look for “build.vcs.number”
-    * `git pull origin master; git checkout $COMMIT_SHA; git checkout -b release-X.Y.Z; git push -u origin release-X.Y.Z`
-1. Team members need to be consulted to make sure everyone knows what’s going out as part of the release and can object if something they need in a release isn’t included, or if something that’s not ready to go out is about to
-    * This looks like sharing the branches that are going to be released with the team. Posting links to them in Slack
+    * `git pull git@github.com:terraform-providers/terraform-provider-google.git master; git checkout $COMMIT_SHA; git checkout -b release-X.Y.Z; git push -u git@github.com:terraform-providers/terraform-provider-google.git release-X.Y.Z`
 1. The CHANGELOG needs to be generated for TPG and TPGB
     * `go get github.com/paultyng/changelog-gen@master`
-    * `changelog-gen -owner terraform-providers \
- -repo terraform-provider-google # or beta \
--changelog /path/to/magic-modules/repo/.ci/changelog.tmpl \
--releasenote /path/to/magic-modules/repo/.ci/release-note.tmpl \
--no-note-label "changelog: no-release-note" \
-$COMMIT_SHA_OF_LAST_RELEASE \
+    * `changelog-gen -owner terraform-providers
+ -repo terraform-provider-google
+-changelog /path/to/magic-modules/repo/.ci/changelog.tmpl
+-releasenote /path/to/magic-modules/repo/.ci/release-note.tmpl
+-no-note-label "changelog: no-release-note"
+$COMMIT_SHA_OF_LAST_RELEASE
 $COMMIT_SHA_OF_LAST_COMMIT_IN_CURRENT_RELEASE`
+    * The same command needs to be run with `terraform-provider-google-beta` instead of `terraform-provider-google` fro TPGB
 1. Any CHANGELOG corrections need to be made
     * This will likely involve asking team members for input on any of their changelogs that need tweaking
     * The generated changelog will have a section at the top for PRs it doesn’t know what to do with, which is any PR without the “changelog: no-release-note” label and without a release note or with an unrecognised release note type
     * Any PRs that were already released (e.g., as part of a patch release) need to be removed
-    * This can be done by just adding a “changelog: no-release-note” label to them
-    * Any style guide violations should, as a best effort and as time permits, be fixed.
+        * This can be done by just adding a “changelog: no-release-note” label to them
+    * Any style guide violations should, as a best effort and as time permits, be fixed. The usual suspects are:
+        *Not starting with a service
+        * Starting with a resource instead of a service
+        * Starting with a service, but including it within `` marks (this was a case of mistaken guidance telling people the wrong thing)
+        * Not using the past tense--a changelog is read from the perspective of a user looking for what we did in a release, and so should be written in past tense
+        * Not describing the change from a user’s perspective. Our user’s don’t know what “computed” means, so it’s not helpful to tell them we made a field computed in a release. A better way to phrase it is to focus on the user impact: “fixed spurious diffs in `google_compute_instance` when no description is set”.
+1. Create a PR targeting the release branch including the CHANGELOG.md changes, allowing the team to review the changelog
 1. Ensure that all new resources / datasources have sidebar entries
-    * If they don’t, fix them @ HEAD and cherry-pick the changes as if they were bug fixes
-1. Copy/paste into CHANGELOG.md on the release branch
+    * If they don’t, fix them on master@HEAD and cherry-pick the changes as if they were bug fixes
 1. Double-check for semver compliance--make sure we’re not accidentally releasing breaking changes as part of a minor release, etc.
 
-## HashiCorp Employee Role (Following Monday)
-
-1. Starting a build with the correct parameters
+## Following Monday:
+1. Build TPG
+     * Anywhere in slack, run the following command where X.Y.Z is the version of the release, and <go-version> is the version in our .go-version file
+    * `/tcrelease google X.Y.Z GO_VERSION=<go-version> PROVIDER_BRANCH=release-X.Y.Z WEBSITE_BRANCH=release-X.Y.Z PROTOCOL_VERSION=5 PROTOCOL_VERSIONS=5.0`
+1. Wait a bit to make sure TPG doesn’t error.  (A bit ~ like after step 3 of the build)
+1. Build TPGB
+    * Anywhere in slack, run the following command where X.Y.Z is the version of the release, and <go-version> is the version in our .go-version file
+    * `/tcrelease google-beta X.Y.Z GO_VERSION=<go-version> PROVIDER_BRANCH=release-X.Y.Z WEBSITE_BRANCH=release-X.Y.Z PROTOCOL_VERSION=5 PROTOCOL_VERSIONS=5.0`
 1. Copy the updated CHANGELOG sections from the release branches to master for TPG/TPGB (must be done after the release is complete)
+    * Go to the release branch in GitHub, open CHANGELOG.md in edit mode, copy the changelog for the current release up until the unreleased portion
+    * In the url, change the release branch name to ‘master’ and go
+    * Paste the copied changelog into the master CHANGELOG.md file, at the top.  Check whitespace looks right, and commit.
+1. Publish GitHub release (in TPG and TPGB repos)
+    * Go to the Releases tab in GitHub and “Draft a new release”
+    * Update the “Tag version” and the “Release title” boxes to be the exact tag you just released.
+    * Copy the notes from the CHANGELOG into the release notes and “Publish release”
+
 
 # Backports
 

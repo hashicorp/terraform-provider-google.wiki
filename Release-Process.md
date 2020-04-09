@@ -84,4 +84,4 @@ Releasing a backport immediately before another major release is especially dang
 2. Apply the backported commit with `git cherry-pick {{SHA}}` based off of the merged commit on `master`.
 3. Add an appropriate changelog. Add a note including which future release includes the fix. eg: `2.20.3 is a backport release, and some changes will not appear in 3.X series releases until 3.11.0.`.
 4. Update the upgrade guide for that release with the same note.
-5. Release as normal, taking note of any build settings that may need to be changed such as protocol compatibility.
+5. When releasing a backport to `2.20.X`, replace `PROTOCOL_VERSION` and `PROTOCOL_VERSIONS` in `/tcrelease` with `PROTOCOL_VERSION=4 PROTOCOL_VERSIONS="4.0, 5.0"` (the space between 4.0, 5.0 is very important!)

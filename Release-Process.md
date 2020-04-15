@@ -12,17 +12,20 @@ The `google` and `google-beta` providers release new minor versions approximatel
     * The default reaction to a test failure should be to revert the PR responsible for that change, rather than allowing it to block the release.
 1. release-X.Y.Z branches need to be created from the commits those test runs ran with and pushed to terraform-provider-google and terraform-provider-google-beta
     * To find the commit a test run ran with, open the test run in TeamCity, choose the Parameters tab, scroll down to Actual Parameters on Agent, and look for “build.vcs.number”
-    * `git pull git@github.com:terraform-providers/terraform-provider-google.git master; git checkout $COMMIT_SHA; git checkout -b release-X.Y.Z; git push -u git@github.com:terraform-providers/terraform-provider-google.git release-X.Y.Z`
+    * ```git pull git@github.com:terraform-providers/terraform-provider-google.git master; git checkout $COMMIT_SHA; git checkout -b release-X.Y.Z; git push -u git@github.com:terraform-providers/terraform-provider-google.git release-X.Y.Z```
+
 1. The CHANGELOG needs to be generated for TPG and TPGB
     * `go get github.com/paultyng/changelog-gen@master`
-    * `changelog-gen -owner terraform-providers
- -repo terraform-provider-google
--changelog /path/to/magic-modules/repo/.ci/changelog.tmpl
--releasenote /path/to/magic-modules/repo/.ci/release-note.tmpl
+	* `export MM_REPO="/path/to/mm/repo"`
+	* ```export COMMIT_SHA_OF_LAST_RELEASE=`git merge-base master v3.17.0` ``` // if v3.17.0 is the previous release
+	* ```export COMMIT_SHA_OF_LAST_COMMIT_IN_CURRENT_RELEASE=`git rev-list -n 1 HEAD` ``` // latest commit in current branch
+    * `changelog-gen -repo terraform-provider-google -owner terraform-providers
+-changelog ${MM_REPO}/.ci/changelog.tmpl
+-releasenote ${MM_REPO}/.ci/release-note.tmpl
 -no-note-label "changelog: no-release-note"
 $COMMIT_SHA_OF_LAST_RELEASE
 $COMMIT_SHA_OF_LAST_COMMIT_IN_CURRENT_RELEASE`
-    * The same command needs to be run with `terraform-provider-google-beta` instead of `terraform-provider-google` fro TPGB
+    * The same command needs to be run with `terraform-provider-google-beta` instead of `terraform-provider-google` for TPGB
 1. Any CHANGELOG corrections need to be made
     * This will likely involve asking team members for input on any of their changelogs that need tweaking
     * The generated changelog will have a section at the top for PRs it doesn’t know what to do with, which is any PR without the “changelog: no-release-note” label and without a release note or with an unrecognised release note type

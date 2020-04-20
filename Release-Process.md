@@ -46,7 +46,7 @@ $COMMIT_SHA_OF_LAST_COMMIT_IN_CURRENT_RELEASE`
 1. Build TPG
      * Anywhere in slack, run the following command where X.Y.Z is the version of the release, and <go-version> is the version in our .go-version file
     * `/tcrelease google X.Y.Z GO_VERSION=<go-version> PROVIDER_BRANCH=release-X.Y.Z WEBSITE_BRANCH=release-X.Y.Z PROTOCOL_VERSION=5 PROTOCOL_VERSIONS=5.0`
-1. Wait a bit to make sure TPG doesn’t error.  (A bit ~ like after step 3 of the build)
+1. Wait until the previous step is successful. Team City will post in the committers-terraform slack channel with the success or failure. Failure often requires manual cleanup so it's better to not cause manual work on multiple builds.
 1. Build TPGB
     * Anywhere in slack, run the following command where X.Y.Z is the version of the release, and <go-version> is the version in our .go-version file
     * `/tcrelease google-beta X.Y.Z GO_VERSION=<go-version> PROVIDER_BRANCH=release-X.Y.Z WEBSITE_BRANCH=release-X.Y.Z PROTOCOL_VERSION=5 PROTOCOL_VERSIONS=5.0`

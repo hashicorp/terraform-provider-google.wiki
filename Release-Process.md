@@ -50,10 +50,10 @@ $COMMIT_SHA_OF_LAST_COMMIT_IN_CURRENT_RELEASE`
 1. Build TPGB
     * Anywhere in slack, run the following command where X.Y.Z is the version of the release, and <go-version> is the version in our .go-version file
     * `/tcrelease google-beta X.Y.Z GO_VERSION=<go-version> PROVIDER_BRANCH=release-X.Y.Z WEBSITE_BRANCH=release-X.Y.Z PROTOCOL_VERSION=5 PROTOCOL_VERSIONS=5.0`
-1. Copy the updated CHANGELOG sections from the release branches to master for TPG/TPGB (must be done after the release is complete)
-    * Go to the release branch in GitHub, open CHANGELOG.md in edit mode, copy the changelog for the current release up until the unreleased portion
-    * In the url, change the release branch name to ‘master’ and go
-    * Paste the copied changelog into the master CHANGELOG.md file, at the top.  Check whitespace looks right, and commit.
+1. Once the release is complete there should be a new commit in the release branch, a new tag for the version in master (ex: `v3.18.0`) and the new version will appear at https://releases.hashicorp.com/terraform-provider-google/. Confirm before proceeding.
+1. Update the CHANGELOG in `master` with the sections from the release branches to master for TPG/TPGB (must be done after the release is complete)
+    * All the correct changelog items should appear under the newly released header. ex: `## 3.18.0 (April 20, 2020)`
+	* The top of the changelog should have the next unreleased version as a heading. ex: `## 3.19.0 (Unreleased)`
 1. Publish GitHub release (in TPG and TPGB repos)
     * Go to the Releases tab in GitHub and “Draft a new release”
     * Update the “Tag version” and the “Release title” boxes to be the exact tag you just released.

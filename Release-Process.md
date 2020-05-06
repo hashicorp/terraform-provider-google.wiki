@@ -32,14 +32,12 @@ $COMMIT_SHA_OF_LAST_COMMIT_IN_CURRENT_RELEASE`
     * Any PRs that were already released (e.g., as part of a patch release) need to be removed
         * This can be done by just adding a “changelog: no-release-note” label to them
     * Any style guide violations should, as a best effort and as time permits, be fixed. The usual suspects are:
-        *Not starting with a service
+        * Not starting with a service
         * Starting with a resource instead of a service
         * Starting with a service, but including it within `` marks (this was a case of mistaken guidance telling people the wrong thing)
         * Not using the past tense--a changelog is read from the perspective of a user looking for what we did in a release, and so should be written in past tense
         * Not describing the change from a user’s perspective. Our user’s don’t know what “computed” means, so it’s not helpful to tell them we made a field computed in a release. A better way to phrase it is to focus on the user impact: “fixed spurious diffs in `google_compute_instance` when no description is set”.
 1. Create a PR targeting the release branch including the CHANGELOG.md changes, allowing the team to review the changelog
-1. Ensure that all new resources / datasources have sidebar entries
-    * If they don’t, fix them on master@HEAD and cherry-pick the changes as if they were bug fixes
 1. Double-check for semver compliance--make sure we’re not accidentally releasing breaking changes as part of a minor release, etc.
 
 ## Following Monday:

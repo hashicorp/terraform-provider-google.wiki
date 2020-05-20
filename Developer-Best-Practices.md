@@ -18,6 +18,11 @@ Contents
 * [Validation](#validation)
   * [Plan-time validation](#plan-time-validation)
   * [Apply-time validation](#apply-time-validation)
+* [Failed Concurrent Updates and Eventual Consistency](#failed-concurrent-updates-and-eventual-consistency)
+  * [Mutexes](#mutexes)
+  * [Polling](#polling)
+  * [Error Retry Predicates](#error-retry-predicates)
+  * [Adding Sleeps](#adding-sleeps) (last resort)
 
 ## Self Links, Names, and IDs
 
@@ -110,3 +115,144 @@ However, plan-time validation can sometimes bite our users, such as in cases whe
 ### Apply-time validation
 
 Apply-time validation happens as business logic inside of a resource's CRUD methods. Because a bad config value would likely cause a 400 level error from the API anyway, these rarely add value and should generally be avoided. They should only be added when a plan-time validation is somehow impossible and the API provides an error message that is confusing or nonexistent.
+
+## Failed Concurrent Updates and Eventual Consistency
+
+Terraform uses a dependency graph to avoid creating parent and child
+resources at the same time. However, sibling relationships or 
+parent resources with transient states aren't typically covered by this. 
+In addition, some resources are eventually consistent, where creation/update
+succeeds but the resource isn't ready, causing subsequent updates or dependent
+resource creation to fail.
+
+This tends to appear for customers as some combination of the following:
+- Initial apply fails but a second apply succeeds immediately after
+- Getting 404s or 403s errors immediately after creation (and
+less commonly update) succeeds
+- Errors with "operation in progress" messages involving the parent resource.
+
+### Mutexes
+
+Mutexes should be used when a parent resource does not support concurrent edits 
+or several sibling resources cannot be added at the same time.
+
+We use a [mutex](https://github.com/GoogleCloudPlatform/magic-modules/blob/a23f9087690aa01328bd34e60de68ed589871acf/third_party/terraform/utils/provider.go.erb#L17)
+that is created globally across the Terraform instance. The developer
+for a resource specifies a key format that is shared across connected resources
+to prevent them from being edited (create/update/delete) at the same time.
+
+##### Usage 
+In MMv1, this is done by adding a `mutex` property to the Terraform resource
+override:
+
+```yaml
+NetworkEndpoint: !ruby/object:Overrides::Terraform::ResourceOverride
+    mutex: 'networkEndpoint/{{project}}/{{zone}}/{{network_endpoint_group}}'
+```
+
+In Terraform (either generated or handwritten), this appears as blocks 
+in C/U/D before any transaction of API requests
+
+```go
+    lockName, err := replaceVars(d, config, "networkEndpoint/{{project}}/{{zone}}/{{network_endpoint_group}}"
+    if err != nil {
+        return err
+    }
+    mutexKV.Lock(lockName)
+    defer mutexKV.Unlock(lockName)
+```
+
+##### Example Resources
+- Container cluster and child node pool resources
+- Networks and children routes, network peerings
+- Bigquery datasets and accesses
+
+#### Polling
+
+Polling should be used when a read API state does not match the expected state
+right after an API call succeeds. For example: 
+- Edit succeeded but resource is not ready, typically shown through a status
+  like `"Ready:False"` or `"UPDATING"`
+- Reading a resource returns a 404 right after creation returns, due to
+  cached reads or eventually consistent reads 
+
+##### Usage 
+
+In Terraform, we add a call to the `PollingWaitTime` util after the initial
+API call success. This takes as arguments:
+- A [`PollReadFunc`], a function that handles reading the resource state.
+  This should essentially do the same API call as Read() but skip the state
+  setting.
+- A [`PollCheckResponseFunc`](https://github.com/GoogleCloudPlatform/magic-modules/blob/master/third_party/terraform/utils/common_polling.go#L16),
+  a function to check the resource state (obtained via `PollReadFunc`) and
+  determine whether or not we should stop polling with an success, stop polling
+  with an error, or continue polling on resource state.
+  
+In MMv1, using a `Provider::Terraform::PollAsync` `async` manages adding the
+necessary code (autogenerating `PollReadFunc` and adding call to
+`PollingWaitTime` in appropriate place). Most of the work around defining a
+`PollCheckResponseFunc` to
+use. For example, for PubSub topic:
+
+```yaml
+Topic: !ruby/object:Overrides::Terraform::ResourceOverride
+  async: !ruby/object:Provider::Terraform::PollAsync
+      check_response_func: PollCheckForExistence
+      actions: ['create']
+      operation: !ruby/object:Api::Async::Operation
+        timeouts: !ruby/object:Api::Timeouts
+          insert_minutes: 6
+          update_minutes: 6
+          delete_minutes: 4
+```
+generates the [appropriate code](https://github.com/terraform-providers/terraform-provider-google/blob/1be3577de138978f5a536a2fb0cbb4bcf70ec3b3/google/resource_pubsub_topic.go#L160-L167
+) in Terraform and uses the common util [`PollCheckForExistence`](https://github.com/terraform-providers/terraform-provider-google/blob/1be3577de138978f5a536a2fb0cbb4bcf70ec3b3/google/common_polling.go#L47)
+to check whether the response is a 404.
+
+[common_polling.go](https://github.com/GoogleCloudPlatform/magic-modules/blob/master/third_party/terraform/utils/common_polling.go)
+should contain polling utils.
+
+##### Examples:
+- Cloud Run (custom definitions in [cloudrun_polling.go](https://github.com/terraform-providers/terraform-provider-google/blob/master/google/cloudrun_polling.go))
+- PubSub
+
+#### Error Retry Predicates
+
+A more generic approach to transient errors in Terraform is request retries,
+used to handle and retry temporary errors but also to wait against unpredictable
+states.
+[retry_utils.go](https://github.com/terraform-providers/terraform-provider-google/blob/master/google/retry_utils.go)
+contains the various retry handler utils. Typically for eventually consistent
+resources we create a custom [error retry predicate](https://github.com/terraform-providers/terraform-provider-google/blob/master/google/error_retry_predicates.go)
+function to determine whether a given error is retryable and pass it
+as an additional retry predicate to 
+[`retryTimeDuration(...)`](https://github.com/terraform-providers/terraform-provider-google/blob/master/google/retry_utils.go#L19)
+or [`sendRequest(...)`](https://github.com/terraform-providers/terraform-provider-google/blob/master/google/transport.go#L42)
+
+Error retry predicates can be added less manually via:
+ - `error_retry_predicates` in Terraform resource overrides for MMv1
+ - the [default predicates](https://github.com/terraform-providers/terraform-provider-google/blob/75273fa7721da4c8f8fedaefddac268a08e6f879/google/error_retry_predicates.go#L19)
+   for all requests (less likely for eventually consistent resources)
+   
+If the resource/API is mostly handwritten, you can also add it to the 
+retry transport used in the API client as defined in `config.go`. 
+
+##### Examples
+- Added to [BigQuery](https://github.com/terraform-providers/terraform-provider-google/blob/75273fa7721da4c8f8fedaefddac268a08e6f879/google/config.go#L508-L511) client/RetryTransport
+- A check against the [Pubsub topic parent project](
+https://github.com/terraform-providers/terraform-provider-google/blob/75273fa7721da4c8f8fedaefddac268a08e6f879/google/resource_pubsub_topic.go#L148-L151)
+
+#### Adding Sleeps
+
+The final **non-ideal** way of handling eventual consistency is by 
+simply adding sleeps to specific resources. In some cases, we don't want to poll
+ or can't actually poll for the appropriate state. Some examples:
+ - Attempting to create a child resource right after the project was created - 
+   this manifests as several types of errors, some of which cannot be
+   retried, and we can't poll on the expected child resource behavior 
+   from the parent (project) resource.
+ - An IAM binding hasn't propagated, causing 403s that are impossible to
+   differentiate from real 403 permission errors. We don't want to wait
+   for the whole create/update timeout on 403s
+   because of quota and because we should return early if user needs to add a
+   permission.

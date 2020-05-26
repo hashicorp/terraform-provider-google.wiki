@@ -43,11 +43,11 @@ $COMMIT_SHA_OF_LAST_COMMIT_IN_CURRENT_RELEASE`
 ## Following Monday:
 1. Build TPG
      * Anywhere in slack, run the following command where X.Y.Z is the version of the release, and <go-version> is the version in our .go-version file
-    * `/tcrelease google X.Y.Z GO_VERSION=<go-version> PROVIDER_BRANCH=release-X.Y.Z WEBSITE_BRANCH=release-X.Y.Z PROTOCOL_VERSION=5 PROTOCOL_VERSIONS=5.0`
+    * `/tcrelease google X.Y.Z GO_VERSION=<go-version> PROVIDER_BRANCH=release-X.Y.Z WEBSITE_BRANCH=release-X.Y.Z PROTOCOL_VERSION=5 PROTOCOL_VERSIONS=5.0 GOFLAGS=`
 1. Wait until the previous step is successful. Team City will post in the committers-terraform slack channel with the success or failure. Failure often requires manual cleanup so it's better to not cause manual work on multiple builds.
 1. Build TPGB
     * Anywhere in slack, run the following command where X.Y.Z is the version of the release, and <go-version> is the version in our .go-version file
-    * `/tcrelease google-beta X.Y.Z GO_VERSION=<go-version> PROVIDER_BRANCH=release-X.Y.Z WEBSITE_BRANCH=release-X.Y.Z PROTOCOL_VERSION=5 PROTOCOL_VERSIONS=5.0`
+    * `/tcrelease google-beta X.Y.Z GO_VERSION=<go-version> PROVIDER_BRANCH=release-X.Y.Z WEBSITE_BRANCH=release-X.Y.Z PROTOCOL_VERSION=5 PROTOCOL_VERSIONS=5.0 GOFLAGS=`
 1. Once the release is complete there should be a new commit in the release branch, a new tag for the version in master (ex: `v3.18.0`) and the new version will appear at https://releases.hashicorp.com/terraform-provider-google/. Confirm before proceeding.
 1. Update the CHANGELOG in `master` with the sections from the release branches to master for TPG/TPGB (must be done after the release is complete)
     * All the correct changelog items should appear under the newly released header. ex: `## 3.18.0 (April 20, 2020)`

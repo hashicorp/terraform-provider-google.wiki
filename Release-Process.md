@@ -37,7 +37,7 @@ $COMMIT_SHA_OF_LAST_COMMIT_IN_CURRENT_RELEASE`
         * Starting with a service, but including it within `` marks (this was a case of mistaken guidance telling people the wrong thing)
         * Not using the past tense--a changelog is read from the perspective of a user looking for what we did in a release, and so should be written in past tense
         * Not describing the change from a user’s perspective. Our user’s don’t know what “computed” means, so it’s not helpful to tell them we made a field computed in a release. A better way to phrase it is to focus on the user impact: “fixed spurious diffs in `google_compute_instance` when no description is set”.
-1. Create a PR targeting the release branch including the CHANGELOG.md changes, allowing the team to review the changelog
+1. Push your CHANGELOG.md changes to the release branch, and create a PR against master, allowing the team to review the changelog. Since master contains all changes in the release, this PR will only contain CHANGELOG.md changes.
 1. Double-check for semver compliance--make sure we’re not accidentally releasing breaking changes as part of a minor release, etc.
 
 ## Following Monday:
@@ -49,7 +49,7 @@ $COMMIT_SHA_OF_LAST_COMMIT_IN_CURRENT_RELEASE`
     * Anywhere in slack, run the following command where X.Y.Z is the version of the release, and <go-version> is the version in our .go-version file
     * `/tcrelease google-beta X.Y.Z GO_VERSION=<go-version> PROVIDER_BRANCH=release-X.Y.Z WEBSITE_BRANCH=release-X.Y.Z PROTOCOL_VERSION=5 PROTOCOL_VERSIONS=5.0 GOFLAGS=`
 1. Once the release is complete there should be a new commit in the release branch, a new tag for the version in master (ex: `v3.18.0`) and the new version will appear at https://releases.hashicorp.com/terraform-provider-google/. Confirm before proceeding.
-1. Update the CHANGELOG in `master` with the sections from the release branches to master for TPG/TPGB (must be done after the release is complete)
+1. Update the CHANGELOG in `master` with the sections from the release branches to master for TPG/TPGB (must be done after the release is complete) by merging the PR you created last week
     * All the correct changelog items should appear under the newly released header. ex: `## 3.18.0 (April 20, 2020)`
 	* The top of the changelog should have the next unreleased version as a heading. ex: `## 3.19.0 (Unreleased)`
 1. Publish GitHub release (in TPG and TPGB repos)

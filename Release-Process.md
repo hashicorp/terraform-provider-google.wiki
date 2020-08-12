@@ -19,7 +19,7 @@ The `google` and `google-beta` providers release new minor versions approximatel
 	* `export MM_REPO="/path/to/mm/repo"`
 	* ```export COMMIT_SHA_OF_LAST_RELEASE=`git merge-base master v3.17.0` ``` // if v3.17.0 is the previous release
 	* ```export COMMIT_SHA_OF_LAST_COMMIT_IN_CURRENT_RELEASE=`git rev-list -n 1 HEAD` ``` // latest commit in current branch
-    * `changelog-gen -repo terraform-provider-google -owner terraform-providers
+    * `changelog-gen -repo terraform-provider-google -owner hashicorp
 -changelog ${MM_REPO}/.ci/changelog.tmpl
 -releasenote ${MM_REPO}/.ci/release-note.tmpl
 -no-note-label "changelog: no-release-note"

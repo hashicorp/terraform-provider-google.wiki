@@ -4,7 +4,25 @@ The `google` and `google-beta` providers release new minor versions approximatel
 
 # Running a release
 
-## Release Manager Role
+## On Monday:
+1. Confirm that the release branches are ready - last week's onduty should have created them.
+1. Build TPG
+     * Anywhere in slack, run the following command where X.Y.Z is the version of the release, and <go-version> is the version in our .go-version file.
+     * `/tcrelease google X.Y.Z GO_VERSION=<go-version> PROVIDER_ORG=hashicorp PROVIDER_BRANCH=release-X.Y.Z WEBSITE_BRANCH=release-X.Y.Z PROTOCOL_VERSION=5 PROTOCOL_VERSIONS=5.0 GOFLAGS=`
+1. Wait until the previous step is successful. Team City will post in the committers-terraform slack channel with the success or failure. Failure often requires manual cleanup so it's better to not cause manual work on multiple builds.
+1. Build TPGB
+    * Anywhere in slack, run the following command where X.Y.Z is the version of the release, and <go-version> is the version in our .go-version file
+    * `/tcrelease google-beta X.Y.Z GO_VERSION=<go-version> PROVIDER_ORG=hashicorp PROVIDER_BRANCH=release-X.Y.Z WEBSITE_BRANCH=release-X.Y.Z PROTOCOL_VERSION=5 PROTOCOL_VERSIONS=5.0 GOFLAGS=`
+1. Once the release is complete there should be a new commit in the release branch, a new tag for the version in master (ex: `v3.18.0`) and the new version will appear at https://releases.hashicorp.com/terraform-provider-google/. Confirm before proceeding.
+1. Update the CHANGELOG in `master` with the sections from the release branches to master for TPG/TPGB (must be done after the release is complete) by merging the PR you created last week
+    * All the correct changelog items should appear under the newly released header. ex: `## 3.18.0 (April 20, 2020)`
+	* The top of the changelog should have the next unreleased version as a heading. ex: `## 3.19.0 (Unreleased)`
+1. Publish GitHub release (in TPG and TPGB repos)
+    * Go to the Releases tab in GitHub and “Draft a new release”
+    * Update the “Tag version” and the “Release title” boxes to be the exact tag you just released.
+    * Copy the notes from the CHANGELOG into the release notes and “Publish release”
+
+## On Wednesday
 
 1. The last full test run before the release needs to be checked to make sure the release that’s going out is one we’re reasonably confident in.
     * This usually involves verifying that failures are problems with the test code or API flakes / quota issues
@@ -39,23 +57,6 @@ $COMMIT_SHA_OF_LAST_COMMIT_IN_CURRENT_RELEASE`
         * Not describing the change from a user’s perspective. Our user’s don’t know what “computed” means, so it’s not helpful to tell them we made a field computed in a release. A better way to phrase it is to focus on the user impact: “fixed spurious diffs in `google_compute_instance` when no description is set”.
 1. Push your CHANGELOG.md changes to the release branch, and create a PR against master, allowing the team to review the changelog. Since master contains all changes in the release, this PR will only contain CHANGELOG.md changes.
 1. Double-check for semver compliance--make sure we’re not accidentally releasing breaking changes as part of a minor release, etc.
-
-## Following Monday:
-1. Build TPG
-     * Anywhere in slack, run the following command where X.Y.Z is the version of the release, and <go-version> is the version in our .go-version file
-    * `/tcrelease google X.Y.Z GO_VERSION=<go-version> PROVIDER_ORG=hashicorp PROVIDER_BRANCH=release-X.Y.Z WEBSITE_BRANCH=release-X.Y.Z PROTOCOL_VERSION=5 PROTOCOL_VERSIONS=5.0 GOFLAGS=`
-1. Wait until the previous step is successful. Team City will post in the committers-terraform slack channel with the success or failure. Failure often requires manual cleanup so it's better to not cause manual work on multiple builds.
-1. Build TPGB
-    * Anywhere in slack, run the following command where X.Y.Z is the version of the release, and <go-version> is the version in our .go-version file
-    * `/tcrelease google-beta X.Y.Z GO_VERSION=<go-version> PROVIDER_ORG=hashicorp PROVIDER_BRANCH=release-X.Y.Z WEBSITE_BRANCH=release-X.Y.Z PROTOCOL_VERSION=5 PROTOCOL_VERSIONS=5.0 GOFLAGS=`
-1. Once the release is complete there should be a new commit in the release branch, a new tag for the version in master (ex: `v3.18.0`) and the new version will appear at https://releases.hashicorp.com/terraform-provider-google/. Confirm before proceeding.
-1. Update the CHANGELOG in `master` with the sections from the release branches to master for TPG/TPGB (must be done after the release is complete) by merging the PR you created last week
-    * All the correct changelog items should appear under the newly released header. ex: `## 3.18.0 (April 20, 2020)`
-	* The top of the changelog should have the next unreleased version as a heading. ex: `## 3.19.0 (Unreleased)`
-1. Publish GitHub release (in TPG and TPGB repos)
-    * Go to the Releases tab in GitHub and “Draft a new release”
-    * Update the “Tag version” and the “Release title” boxes to be the exact tag you just released.
-    * Copy the notes from the CHANGELOG into the release notes and “Publish release”
 
 
 # Backports

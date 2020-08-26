@@ -24,6 +24,28 @@ The `google` and `google-beta` providers release new minor versions approximatel
 
 ## On Wednesday
 
+### Summary (details below)
+For both TPG and TPGB:
+```
+# Fill these in
+COMMIT_SHA= # build.vcs.number
+RELEASE_VERSION=3.37.0
+PREVIOUS_RELEASE_VERSION=3.36.0
+REMOTE=upstream # or origin, or whatever you call the remote for this repo
+MM_REPO="path/to/magic-modules"
+export GITHUB_TOKEN= # https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token
+
+COMMIT_SHA_OF_LAST_RELEASE=`git merge-base master v${PREVIOUS_RELEASE_VERSION}`
+COMMIT_SHA_OF_LAST_COMMIT_IN_CURRENT_RELEASE=`git rev-list -n 1 HEAD`
+REPO_NAME=$(basename $(git rev-parse --show-toplevel))
+git pull $REMOTE master --tags; git checkout $COMMIT_SHA; git checkout -b release-$RELEASE_VERSION; git push -u $REMOTE release-$RELEASE_VERSION
+go get github.com/paultyng/changelog-gen@master
+changelog-gen -repo $REPO_NAME -owner hashicorp -changelog ${MM_REPO}/.ci/changelog.tmpl -releasenote ${MM_REPO}/.ci/release-note.tmpl -no-note-label "changelog: no-release-note" $COMMIT_SHA_OF_LAST_RELEASE $COMMIT_SHA_OF_LAST_COMMIT_IN_CURRENT_RELEASE
+open https://github.com/hashicorp/$REPO_NAME/edit/release-$RELEASE_VERSION/CHANGELOG.md  # mac-only?
+```
+Paste in the generated changelog, make edits as appropriate, commit the changes, and create a PR from the release branch.
+
+### Details
 1. The last full test run before the release needs to be checked to make sure the release that’s going out is one we’re reasonably confident in.
     * This usually involves verifying that failures are problems with the test code or API flakes / quota issues
     * In the case of bug fixes being required for test failures, those fixes should be made on master and cherry-picked onto the release branch

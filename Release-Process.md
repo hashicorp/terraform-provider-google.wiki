@@ -36,9 +36,9 @@ MM_REPO="path/to/magic-modules"
 export GITHUB_TOKEN= # https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token
 
 COMMIT_SHA_OF_LAST_RELEASE=`git merge-base master v${PREVIOUS_RELEASE_VERSION}`
-COMMIT_SHA_OF_LAST_COMMIT_IN_CURRENT_RELEASE=`git rev-list -n 1 HEAD`
 REPO_NAME=$(basename $(git rev-parse --show-toplevel))
 git pull $REMOTE master --tags; git checkout $COMMIT_SHA; git checkout -b release-$RELEASE_VERSION; git push -u $REMOTE release-$RELEASE_VERSION
+COMMIT_SHA_OF_LAST_COMMIT_IN_CURRENT_RELEASE=`git rev-list -n 1 HEAD`
 go get github.com/paultyng/changelog-gen@master
 changelog-gen -repo $REPO_NAME -owner hashicorp -changelog ${MM_REPO}/.ci/changelog.tmpl -releasenote ${MM_REPO}/.ci/release-note.tmpl -no-note-label "changelog: no-release-note" $COMMIT_SHA_OF_LAST_RELEASE $COMMIT_SHA_OF_LAST_COMMIT_IN_CURRENT_RELEASE
 open https://github.com/hashicorp/$REPO_NAME/edit/release-$RELEASE_VERSION/CHANGELOG.md  # mac-only?
@@ -49,7 +49,7 @@ Paste in the generated changelog, make edits as appropriate, commit the changes,
 1. The last full test run before the release needs to be checked to make sure the release that’s going out is one we’re reasonably confident in.
     * This usually involves verifying that failures are problems with the test code or API flakes / quota issues
     * In the case of bug fixes being required for test failures, those fixes should be made on master and cherry-picked onto the release branch
-    * The default reaction to a test failure should be to revert the PR responsible for that change, rather than allowing it to block the release.
+    * The default reaction to a test failure should be to revert the PR responsible for that change, rather than allowing it to block the release. This will be done on the release branch, and thus a PR cannot be created against master for the Changelog. The Changelog should then be copy/pasted to master the following Monday after the release, if this is the case, please communicate with next week's release manager.
 1. release-X.Y.Z branches need to be created from the commits those test runs ran with and pushed to terraform-provider-google and terraform-provider-google-beta
     * To find the commit a test run ran with, open the test run in TeamCity, choose the Parameters tab, scroll down to Actual Parameters on Agent, and look for “build.vcs.number”
     * ```git pull git@github.com:terraform-providers/terraform-provider-google.git master; git checkout $COMMIT_SHA; git checkout -b release-X.Y.Z; git push -u git@github.com:terraform-providers/terraform-provider-google.git release-X.Y.Z```

@@ -6,6 +6,8 @@ The `google` and `google-beta` providers release new minor versions approximatel
 
 ## On Monday:
 
+this is a test
+
 Note: Currently, steps 1-5 are done by Aareet (check a monday meeting invite for Aareet's email) and 6-7 are done by the bug onduty. On Monday, email Aareet with the release version (eg: `3.44.0`) and go version (eg: `1.14.5`) requesting a release.
 
 1. Confirm that the release branches are ready - last week's onduty should have created them.

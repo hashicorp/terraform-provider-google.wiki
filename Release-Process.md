@@ -83,7 +83,6 @@ $COMMIT_SHA_OF_LAST_COMMIT_IN_CURRENT_RELEASE`
 1. Push your CHANGELOG.md changes to the release branch, and create a PR against master, allowing the team to review the changelog. Since master contains all changes in the release, this PR will only contain CHANGELOG.md changes.
 1. Double-check for semver compliance--make sure we’re not accidentally releasing breaking changes as part of a minor release, etc.
 
-
 # Backports
 
 ## When to backport
@@ -112,3 +111,23 @@ Releasing a backport immediately before another major release is especially dang
 3. Add an appropriate changelog. Add a note including which future release includes the fix. eg: `2.20.3 is a backport release, and some changes will not appear in 3.X series releases until 3.11.0.`.
 4. Update the upgrade guide for that release with the same note.
 5. When releasing a backport to `2.20.X`, replace `PROTOCOL_VERSION` and `PROTOCOL_VERSIONS` in `/tcrelease` with `PROTOCOL_VERSION=4 PROTOCOL_VERSIONS="4.0, 5.0"` (the space between 4.0, 5.0 is very important!)
+
+# Cherrypicking
+
+## When to cherry-pick
+
+In general cherrypicks should only be used to fix bugs with extreme impact, similar to the qualifications for a backport. For example, if Terraform failed to work entirely, a "perma-destroy" issue (a perma-diff on a `ForceNew` field), dropped resources from state inadvertently, or deleted a resource bypassing plan, a cherry-pick may be appropriate. A perma-diff alone is generally not a qualifier.
+
+Features should generally never be cherry-picked, and should wait for the next release instead. Cherry-picking features incentivizes rushing a change in, and if we miss making an integration test run it's possible we won't catch failing tests introduced by the new feature.
+
+Delaying a release so that it includes a change is roughly identical to a cherry-pick, and we should generally only do it for a reason we would cherry-pick.
+
+## Making a cherrypick
+
+For both `google` and `google-beta` as appropriate, prior to creating the changelog:
+
+1. Identify the Git SHA of the commit you intend to include
+1. Run `git cherry-pick {{sha}}`
+1. Verify that the entry was added to the changelog correctly
+1. Run an entire integration test run on each provider that a change was cherry-picked into.
+1. Next week, ensure that the entry is removed from the changelog. Responsibility falls on the cherrypicker.

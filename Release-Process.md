@@ -8,7 +8,7 @@ The `google` and `google-beta` providers release new minor versions approximatel
 
 Note: Currently, steps 1-5 are done by Aareet (check a monday meeting invite for Aareet's email) and 6-7 are done by the bug onduty. On Monday, email Aareet with the release version (eg: `3.44.0`) and go version (eg: `1.14.5`; check [.go-version](https://github.com/hashicorp/terraform-provider-google/blob/master/.go-version)) requesting a release.
 
-1. Confirm that the release branches are ready - last week's onduty should have created them.
+1. Confirm that the release branches are ready and the changelogs are merged - last week's onduty should have created them.
 1. Build TPG
      * Anywhere in slack, run the following command where X.Y.Z is the version of the release, and `<go-version>` is the version in our [.go-version file](https://github.com/hashicorp/terraform-provider-google/blob/master/.go-version).
      * `/tcrelease google X.Y.Z GO_VERSION=<go-version> PROVIDER_ORG=hashicorp PROVIDER_BRANCH=release-X.Y.Z WEBSITE_BRANCH=release-X.Y.Z PROTOCOL_VERSION=5 PROTOCOL_VERSIONS=5.0 GOFLAGS=`
@@ -27,8 +27,13 @@ Note: Currently, steps 1-5 are done by Aareet (check a monday meeting invite for
 
 ## On Wednesday
 
-### Summary (details below)
-For both TPG and TPGB:
+1. The last full test run before the release needs to be checked to make sure the release that’s going out is one we’re reasonably confident in.
+    * This usually involves verifying that failures are problems with the test code or API flakes / quota issues
+    * In the case of bug fixes being required for test failures, those fixes should be made on master and cherry-picked onto the release branch
+    * The default reaction to a test failure should be to revert the PR responsible for that change, rather than allowing it to block the release. This will be done on the release branch, and thus a PR cannot be created against master for the Changelog. The Changelog should then be copy/pasted to master the following Monday after the release, if this is the case, please communicate with next week's release manager.
+
+1. Run the following release-cutting script, filling in values as appropriate. To find the commit a test run ran with (and we should release with), open the test run in TeamCity, choose the Parameters tab, scroll down to Actual Parameters on Agent, and look for “build.vcs.number”
+
 ```
 # Fill these in
 COMMIT_SHA= # build.vcs.number
@@ -46,29 +51,7 @@ go get github.com/paultyng/changelog-gen@master
 changelog-gen -repo $REPO_NAME -owner hashicorp -changelog ${MM_REPO}/.ci/changelog.tmpl -releasenote ${MM_REPO}/.ci/release-note.tmpl -no-note-label "changelog: no-release-note" $COMMIT_SHA_OF_LAST_RELEASE $COMMIT_SHA_OF_LAST_COMMIT_IN_CURRENT_RELEASE
 open https://github.com/hashicorp/$REPO_NAME/edit/release-$RELEASE_VERSION/CHANGELOG.md  # mac-only?
 ```
-Paste in the generated changelog, make edits as appropriate, commit the changes, and create a PR from the release branch.
 
-### Details
-1. The last full test run before the release needs to be checked to make sure the release that’s going out is one we’re reasonably confident in.
-    * This usually involves verifying that failures are problems with the test code or API flakes / quota issues
-    * In the case of bug fixes being required for test failures, those fixes should be made on master and cherry-picked onto the release branch
-    * The default reaction to a test failure should be to revert the PR responsible for that change, rather than allowing it to block the release. This will be done on the release branch, and thus a PR cannot be created against master for the Changelog. The Changelog should then be copy/pasted to master the following Monday after the release, if this is the case, please communicate with next week's release manager.
-1. release-X.Y.Z branches need to be created from the commits those test runs ran with and pushed to terraform-provider-google and terraform-provider-google-beta
-    * To find the commit a test run ran with, open the test run in TeamCity, choose the Parameters tab, scroll down to Actual Parameters on Agent, and look for “build.vcs.number”
-    * ```git pull git@github.com:terraform-providers/terraform-provider-google.git master; git checkout $COMMIT_SHA; git checkout -b release-X.Y.Z; git push -u git@github.com:terraform-providers/terraform-provider-google.git release-X.Y.Z```
-
-1. The CHANGELOG needs to be generated for TPG and TPGB
-    * `go get github.com/paultyng/changelog-gen@master`
-	* `export MM_REPO="/path/to/mm/repo"`
-	* ```export COMMIT_SHA_OF_LAST_RELEASE=`git merge-base master v3.17.0` ``` // if v3.17.0 is the previous release
-	* ```export COMMIT_SHA_OF_LAST_COMMIT_IN_CURRENT_RELEASE=`git rev-list -n 1 HEAD` ``` // latest commit in current branch
-    * `changelog-gen -repo terraform-provider-google -owner hashicorp
--changelog ${MM_REPO}/.ci/changelog.tmpl
--releasenote ${MM_REPO}/.ci/release-note.tmpl
--no-note-label "changelog: no-release-note"
-$COMMIT_SHA_OF_LAST_RELEASE
-$COMMIT_SHA_OF_LAST_COMMIT_IN_CURRENT_RELEASE`
-    * The same command needs to be run with `terraform-provider-google-beta` instead of `terraform-provider-google` for TPGB
 1. Any CHANGELOG corrections need to be made
     * This will likely involve asking team members for input on any of their changelogs that need tweaking
     * The generated changelog will have a section at the top for PRs it doesn’t know what to do with, which is any PR without the “changelog: no-release-note” label and without a release note or with an unrecognised release note type
@@ -80,8 +63,8 @@ $COMMIT_SHA_OF_LAST_COMMIT_IN_CURRENT_RELEASE`
         * Starting with a service, but including it within `` marks (this was a case of mistaken guidance telling people the wrong thing)
         * Not using the past tense--a changelog is read from the perspective of a user looking for what we did in a release, and so should be written in past tense
         * Not describing the change from a user’s perspective. Our user’s don’t know what “computed” means, so it’s not helpful to tell them we made a field computed in a release. A better way to phrase it is to focus on the user impact: “fixed spurious diffs in `google_compute_instance` when no description is set”.
-1. Push your CHANGELOG.md changes to the release branch, and create a PR against master, allowing the team to review the changelog. Since master contains all changes in the release, this PR will only contain CHANGELOG.md changes.
 1. Double-check for semver compliance--make sure we’re not accidentally releasing breaking changes as part of a minor release, etc.
+1. Send the PR against the release branch to the team, allowing them to review the changelog. Ensure that you respond to comments and merge it before Friday so that the bug onduty next week is not delayed.
 
 # Backports
 

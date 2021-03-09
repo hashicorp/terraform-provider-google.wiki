@@ -17,13 +17,14 @@ Note: Currently, steps 1-5 are done by Aareet (check a monday meeting invite for
     * Anywhere in slack, run the following command where X.Y.Z is the version of the release, and `<go-version>` is the version in our [.go-version file](https://github.com/hashicorp/terraform-provider-google-beta/blob/master/.go-version)
     * `/tcrelease google-beta X.Y.Z GO_VERSION=<go-version> PROVIDER_ORG=hashicorp PROVIDER_BRANCH=release-X.Y.Z WEBSITE_BRANCH=release-X.Y.Z PROTOCOL_VERSION=5 PROTOCOL_VERSIONS=5.0 GOFLAGS=`
 1. Once the release is complete there should be a new commit in the release branch, a new tag for the version in master (ex: `v3.18.0`) and the new version will appear at https://releases.hashicorp.com/terraform-provider-google/. Confirm before proceeding.
-1. Update the CHANGELOG in `master` with the sections from the release branches to master for TPG/TPGB (must be done after the release is complete) by merging the PR you created last week
+1. After the release is complete, update the CHANGELOG in `master` for the TPG & TPGB repositories with the sections from the release branches from last week
     * All the correct changelog items should appear under the newly released header. ex: `## 3.18.0 (April 20, 2020)`
-	* The top of the changelog should have the next unreleased version as a heading. ex: `## 3.19.0 (Unreleased)`
+    * The top of the changelog should have the next unreleased version as a heading. ex: `## 3.19.0 (Unreleased)`
 1. Publish GitHub release (in TPG and TPGB repos)
-    * Go to the Releases tab in GitHub and “Draft a new release”
-    * Update the “Tag version” and the “Release title” boxes to be the exact tag you just released.
-    * Copy the notes from the CHANGELOG into the release notes and “Publish release”
+    * Go to [TPG releases](https://github.com/hashicorp/terraform-provider-google/releases) and [TPGB releases](https://github.com/hashicorp/terraform-provider-google-beta/releases)
+    * Click "Edit" next to the tag corresponding to the completed release
+    * Update the “Release title” box to match the tag name
+    * Copy the notes from the repository's CHANGELOG into the release notes and “Publish release”
 
 ## On Wednesday
 

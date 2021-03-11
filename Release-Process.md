@@ -42,7 +42,9 @@ RELEASE_VERSION=3.37.0
 PREVIOUS_RELEASE_VERSION=3.36.0
 REMOTE=upstream # or origin, or whatever you call the remote for this repo
 MM_REPO="path/to/magic-modules"
-export GITHUB_TOKEN= # https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token
+# https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token
+# No extra permissions needed
+export GITHUB_TOKEN=
 
 COMMIT_SHA_OF_LAST_RELEASE=`git merge-base master v${PREVIOUS_RELEASE_VERSION}`
 REPO_NAME=$(basename $(git rev-parse --show-toplevel))

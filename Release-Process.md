@@ -4,10 +4,12 @@ The `google` and `google-beta` providers release new minor versions approximatel
 
 # Running a release
 
-## On Monday:
+## On Monday
 
-Note: Currently, steps 1-5 are done by Aareet (check a monday meeting invite for Aareet's email) and 6-7 are done by the bug onduty. On Monday, email Aareet with the release version (eg: `3.44.0`) and go version (eg: `1.14.5`; check [.go-version](https://github.com/hashicorp/terraform-provider-google/blob/master/.go-version)) requesting a release.
+### Bug On-Duty
+Email Aareet with the release version (eg: `3.44.0`) and go version (eg: `1.14.5`; check [.go-version](https://github.com/hashicorp/terraform-provider-google/blob/master/.go-version)) requesting a release.
 
+### Aareet / Hashicorp
 1. Confirm that the release branches are ready and the changelogs are merged - last week's onduty should have created them.
 1. Build TPG
      * Anywhere in slack, run the following command where X.Y.Z is the version of the release, and `<go-version>` is the version in our [.go-version file](https://github.com/hashicorp/terraform-provider-google/blob/master/.go-version).
@@ -16,6 +18,8 @@ Note: Currently, steps 1-5 are done by Aareet (check a monday meeting invite for
 1. Build TPGB
     * Anywhere in slack, run the following command where X.Y.Z is the version of the release, and `<go-version>` is the version in our [.go-version file](https://github.com/hashicorp/terraform-provider-google-beta/blob/master/.go-version)
     * `/tcrelease google-beta X.Y.Z GO_VERSION=<go-version> PROVIDER_ORG=hashicorp PROVIDER_BRANCH=release-X.Y.Z WEBSITE_BRANCH=release-X.Y.Z PROTOCOL_VERSION=5 PROTOCOL_VERSIONS=5.0 GOFLAGS=`
+
+### Bug On-Duty
 1. Once the release is complete there should be a new commit in the release branch, a new tag for the version in master (ex: `v3.18.0`) and the new version will appear at https://releases.hashicorp.com/terraform-provider-google/. Confirm before proceeding.
 1. After the release is complete, update the CHANGELOG in `master` for the TPG & TPGB repositories with the sections from the release branches from last week
     * All the correct changelog items should appear under the newly released header. ex: `## 3.18.0 (April 20, 2020)`
@@ -26,7 +30,7 @@ Note: Currently, steps 1-5 are done by Aareet (check a monday meeting invite for
     * Update the “Release title” box to match the tag name
     * Copy the notes from the repository's CHANGELOG into the release notes and “Publish release”
 
-## On Wednesday
+## On Wednesday (Bug On-Duty)
 
 1. The last full test run before the release needs to be checked to make sure the release that’s going out is one we’re reasonably confident in.
     * This usually involves verifying that failures are problems with the test code or API flakes / quota issues
@@ -69,6 +73,27 @@ open https://github.com/hashicorp/$REPO_NAME/edit/release-$RELEASE_VERSION/CHANG
 1. Double-check for semver compliance--make sure we’re not accidentally releasing breaking changes as part of a minor release, etc.
 1. Send the PR against the release branch to the team, allowing them to review the changelog. Ensure that you respond to comments and merge it before Friday so that the bug onduty next week is not delayed.
 
+# Cherrypicking
+
+## When to cherry-pick
+
+In general cherrypicks should only be used to fix bugs with extreme impact, similar to the qualifications for a backport. For example, if Terraform failed to work entirely, a "perma-destroy" issue (a perma-diff on a `ForceNew` field), dropped resources from state inadvertently, or deleted a resource bypassing plan, a cherry-pick may be appropriate. A perma-diff alone is generally not a qualifier.
+
+Features should generally never be cherry-picked, and should wait for the next release instead. Cherry-picking features incentivizes rushing a change in, and if we miss making an integration test run it's possible we won't catch failing tests introduced by the new feature.
+
+Delaying a release so that it includes a change is roughly identical to a cherry-pick, and we should generally only do it for a reason we would cherry-pick.
+
+## Making a cherrypick
+
+For both `google` and `google-beta` as appropriate, prior to creating the changelog:
+
+1. Identify the Git SHA of the commit you intend to include
+1. Run `git cherry-pick {{sha}}`
+1. Verify that the entry was added to the changelog correctly
+1. Run an entire integration test run on each provider that a change was cherry-picked into.
+1. Next week, ensure that the entry is removed from the changelog. Responsibility falls on the cherrypicker.
+
+
 # Backports
 
 ## When to backport
@@ -97,23 +122,3 @@ Releasing a backport immediately before another major release is especially dang
 3. Add an appropriate changelog. Add a note including which future release includes the fix. eg: `2.20.3 is a backport release, and some changes will not appear in 3.X series releases until 3.11.0.`.
 4. Update the upgrade guide for that release with the same note.
 5. When releasing a backport to `2.20.X`, replace `PROTOCOL_VERSION` and `PROTOCOL_VERSIONS` in `/tcrelease` with `PROTOCOL_VERSION=4 PROTOCOL_VERSIONS="4.0, 5.0"` (the space between 4.0, 5.0 is very important!)
-
-# Cherrypicking
-
-## When to cherry-pick
-
-In general cherrypicks should only be used to fix bugs with extreme impact, similar to the qualifications for a backport. For example, if Terraform failed to work entirely, a "perma-destroy" issue (a perma-diff on a `ForceNew` field), dropped resources from state inadvertently, or deleted a resource bypassing plan, a cherry-pick may be appropriate. A perma-diff alone is generally not a qualifier.
-
-Features should generally never be cherry-picked, and should wait for the next release instead. Cherry-picking features incentivizes rushing a change in, and if we miss making an integration test run it's possible we won't catch failing tests introduced by the new feature.
-
-Delaying a release so that it includes a change is roughly identical to a cherry-pick, and we should generally only do it for a reason we would cherry-pick.
-
-## Making a cherrypick
-
-For both `google` and `google-beta` as appropriate, prior to creating the changelog:
-
-1. Identify the Git SHA of the commit you intend to include
-1. Run `git cherry-pick {{sha}}`
-1. Verify that the entry was added to the changelog correctly
-1. Run an entire integration test run on each provider that a change was cherry-picked into.
-1. Next week, ensure that the entry is removed from the changelog. Responsibility falls on the cherrypicker.

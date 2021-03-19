@@ -2,7 +2,7 @@
 
 Contents
 
-* [Local Setup](#local-setup)
+* [Authentication](#authentication)
 * [Self Links, Names, and IDs](#self-links-names-and-ids)
 * [Default values](#default-values)
   * [Defaults that aren't returned by the API](#defaults-that-arent-returned-by-the-api)
@@ -25,7 +25,7 @@ Contents
   * [Error Retry Predicates](#error-retry-predicates)
   * [Adding Sleeps](#adding-sleeps) (last resort)
 
-## Local Setup
+## Authentication
 
 It's recommended that you configure your setup to run with "user credentials" or "application default credentials" by default, running as your GCP user account. You can do that by omitting any other form of credential, and by setting the `GOOGLE_USE_DEFAULT_CREDENTIALS=TRUE` environment variable so that you can run tests locally with that account.
 

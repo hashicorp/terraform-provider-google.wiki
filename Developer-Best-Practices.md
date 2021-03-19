@@ -2,6 +2,7 @@
 
 Contents
 
+* [Local Setup](#local-setup)
 * [Self Links, Names, and IDs](#self-links-names-and-ids)
 * [Default values](#default-values)
   * [Defaults that aren't returned by the API](#defaults-that-arent-returned-by-the-api)
@@ -23,6 +24,37 @@ Contents
   * [Polling](#polling)
   * [Error Retry Predicates](#error-retry-predicates)
   * [Adding Sleeps](#adding-sleeps) (last resort)
+
+## Local Setup
+
+It's recommended that you configure your setup to run with "user credentials" or "application default credentials" by default, running as your GCP user account. You can do that by omitting any other form of credential, and by setting the `GOOGLE_USE_DEFAULT_CREDENTIALS=TRUE` environment variable so that you can run tests locally with that account.
+
+This will mean that during development you'll encounter which APIs do not allow ADCs, and will be able to document as much on the relevant resources. [User project overrides](https://registry.terraform.io/providers/hashicorp/google/latest/docs/guides/provider_reference#user_project_override) will handle most APIs correctly, and you can run as a service account again by configuring impersonation by specifying `GOOGLE_IMPERSONATE_SERVICE_ACCOUNT={{email}}` on a service account you have granted yourself `roles/iam.serviceAccountTokenCreator` on. 
+
+Note: This must be granted on the service account itself, and will not be inherited from `roles/owner` on the project. You can grant it with the following snippet:
+
+```
+variable "service_account_email" {
+  type = string
+}
+
+variable "service_account_project" {
+  type = string
+}
+
+variable "user_email" {
+  type = string
+}
+
+resource "google_service_account_iam_member" "add-impersonation-permissions" {
+  service_account_id = "projects/${var.service_account_project}/serviceAccounts/${var.service_account_email}"
+
+  member             = "user:${var.user_email}"
+  role               = "roles/iam.serviceAccountTokenCreator"
+}
+```
+
+You can verify you've authenticated as your user credentials through `gcloud` by finding `Authenticating using DefaultClient...` in your provider logs with `TF_LOG=DEBUG`.
 
 ## Self Links, Names, and IDs
 

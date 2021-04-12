@@ -26,7 +26,7 @@ Email Aareet with the release version (eg: `3.44.0`) and go version (eg: `1.14.5
     * The top of the changelog should have the next unreleased version as a heading. ex: `## 3.19.0 (Unreleased)`
 1. Publish GitHub release (in TPG and TPGB repos)
     * Go to [TPG releases](https://github.com/hashicorp/terraform-provider-google/releases) and [TPGB releases](https://github.com/hashicorp/terraform-provider-google-beta/releases)
-    * Click "Edit" next to the tag corresponding to the completed release
+    * Select the released tag and then click the "Edit tag" button
     * Update the “Release title” box to match the tag name
     * Copy the notes from the repository's CHANGELOG into the release notes and “Publish release”
 

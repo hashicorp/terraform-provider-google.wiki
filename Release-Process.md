@@ -32,12 +32,9 @@ Email Aareet with the release version (eg: `3.44.0`) and go version (eg: `1.14.5
 
 ## On Wednesday (Bug On-Duty)
 
-1. The last full test run before the release needs to be checked to make sure the release that’s going out is one we’re reasonably confident in.
-    * This usually involves verifying that failures are problems with the test code or API flakes / quota issues
-    * In the case of bug fixes being required for test failures, those fixes should be made on master and cherry-picked onto the release branch
-    * The default reaction to a test failure should be to revert the PR responsible for that change, rather than allowing it to block the release. This will be done on the release branch, and thus a PR cannot be created against master for the Changelog. The Changelog should then be copy/pasted to master the following Monday after the release, if this is the case, please communicate with next week's release manager.
-
-1. Run the following release-cutting script, filling in values as appropriate. To find the commit a test run ran with (and we should release with), open the test run in TeamCity, choose the Parameters tab, scroll down to Actual Parameters on Agent, and look for “build.vcs.number”
+1. Open the builds from this morning for the [GA](https://ci-oss.hashicorp.engineering/viewType.html?buildTypeId=GoogleCloud_ProviderGoogleCloudGoogleProject) and [Beta](https://ci-oss.hashicorp.engineering/viewType.html?buildTypeId=GoogleCloudBeta_ProviderGoogleCloudBetaGoogleProject) providers.
+   - Search for "build.vcs.number" in the Parameters tab to find out what commit SHA the nightly build ran. (It will be under Actual Parameters on Agent.)
+1. For each repository, run the following release-cutting script, filling in values as appropriate.
 
 ```
 # Fill these in
@@ -59,17 +56,21 @@ changelog-gen -repo $REPO_NAME -owner hashicorp -changelog ${MM_REPO}/.ci/change
 open https://github.com/hashicorp/$REPO_NAME/edit/release-$RELEASE_VERSION/CHANGELOG.md  # mac-only?
 ```
 
-1. Any CHANGELOG corrections need to be made
-    * This will likely involve asking team members for input on any of their changelogs that need tweaking
-    * The generated changelog will have a section at the top for PRs it doesn’t know what to do with, which is any PR without the “changelog: no-release-note” label and without a release note or with an unrecognised release note type
-    * Any PRs that were already released (e.g., as part of a patch release) need to be removed
-        * This can be done by just adding a “changelog: no-release-note” label to them
-    * Any style guide violations should, as a best effort and as time permits, be fixed. The usual suspects are:
-        * Not starting with a service
-        * Starting with a resource instead of a service
-        * Starting with a service, but including it within `` marks (this was a case of mistaken guidance telling people the wrong thing)
-        * Not using the past tense--a changelog is read from the perspective of a user looking for what we did in a release, and so should be written in past tense
-        * Not describing the change from a user’s perspective. Our user’s don’t know what “computed” means, so it’s not helpful to tell them we made a field computed in a release. A better way to phrase it is to focus on the user impact: “fixed spurious diffs in `google_compute_instance` when no description is set”.
+3. We want to be reasonably confident that new releases are not introducing new bugs. Go through every test failure in the nightly builds for both GA and Beta. In general, they will fall into the following categories:
+   - **Old bugs / test failures.** These are tests which have been failing consistently with the same error since prior to the previous release. Search for the test name (and/or error message) in [Issues](https://github.com/hashicorp/terraform-provider-google/issues) and create an issue if none exists. Label as a bug if the underlying behavior is also broken, and as a "test failure" otherwise.
+   - **Flakey tests.** These are tests which have been failing occasionally with the same error (or set of errors) for some time. It could be an issue with the test code, an inconsistent API response, or a quota issue. Search for the test name (and/or error message) in [Issues](https://github.com/hashicorp/terraform-provider-google/issues) and create an issue if none exists. If you're not sure if a test is flakey, try to get it to pass in CI / locally. Label as "test failure"
+   - **New bugs.** This is a test which you can confirm is failing due to a change in behavior that is new to this release. Revert the change on the release branch, and open an [Issue](https://github.com/hashicorp/terraform-provider-google/issues) to fix the bug prior to the next release. Be sure to let next week's Bug Onduty know this has happened so that they can make sure the fix is put in place (or take necessary action otherwise.)
+1. Update the CHANGELOG as needed
+   - Ask the team if you have questions about any of their changelogs
+   - The generated changelog will have a section at the top for PRs it doesn’t know what to do with, which is any PR without the “changelog: no-release-note” label and without a release note or with an unrecognised release note type
+   - Any PRs that were already released (e.g., as part of a patch release) need to be removed
+     - This can be done by just adding a “changelog: no-release-note” label to them
+   - Any style guide violations should, as a best effort and as time permits, be fixed. The usual suspects are:
+     - Not starting with a service
+     - Starting with a resource instead of a service
+     - Starting with a service, but including it within `` marks (this was a case of mistaken guidance telling people the wrong thing)
+     - Not using the past tense--a changelog is read from the perspective of a user looking for what we did in a release, and so should be written in past tense
+     - Not describing the change from a user’s perspective. Our user’s don’t know what “computed” means, so it’s not helpful to tell them we made a field computed in a release. A better way to phrase it is to focus on the user impact: “fixed spurious diffs in `google_compute_instance` when no description is set”.
 1. Double-check for semver compliance--make sure we’re not accidentally releasing breaking changes as part of a minor release, etc.
 1. Send the PR against the release branch to the team, allowing them to review the changelog. Ensure that you respond to comments and merge it before Friday so that the bug onduty next week is not delayed.
 

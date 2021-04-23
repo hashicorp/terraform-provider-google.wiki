@@ -120,6 +120,12 @@ Computed fields will always match between the two states that are compared, so i
 
 Certain circumstances (panics, failed deletes, etc.) will leave behind dangling resources. These are bad: they often cost money to keep present and they often lead to quota failures in future test runs. Sweepers run before and after every test suite run in CI, and are used to delete all resources of a given type from the test project. Sweepers can be added in the tests for a given resource by adding an `init()` function that contains a call to `resource.AddTestSweepers(...)`. Sweepers should be added when possible.
 
+Sweepers run by using the -sweep and -sweep-run TESTARGS flags:
+```
+make testacc TEST=./google TESTARGS='-sweep=us-central1 -sweep-run=<sweeper-name-here>'
+```
+
+
 ### Unit Tests
 
 For the majority of our resources, the acceptance tests are sufficient for testing. However, some resources use utility functions or have more complicated business logic (such as `CustomizeDiff`s). These functions should be unit tested.

@@ -7,9 +7,9 @@ The `google` and `google-beta` providers release new minor versions approximatel
 ## On Monday
 
 ### Bug On-Duty
-Email Aareet with the release version (eg: `3.44.0`) and go version (eg: `1.14.5`; check [.go-version](https://github.com/hashicorp/terraform-provider-google/blob/master/.go-version)) requesting a release.
+Reach out to Megan and ask if Megan is able to cut the release.
 
-### Aareet / Hashicorp
+### Hashicorp
 1. Confirm that the release branches are ready and the changelogs are merged - last week's onduty should have created them.
 1. Build TPG
      * Anywhere in slack, run the following command where X.Y.Z is the version of the release, and `<go-version>` is the version in our [.go-version file](https://github.com/hashicorp/terraform-provider-google/blob/master/.go-version).

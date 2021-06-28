@@ -7,7 +7,7 @@ The `google` and `google-beta` providers release new minor versions approximatel
 ## On Monday
 
 ### Bug On-Duty
-Reach out to Megan and ask if Megan is able to cut the release.
+Reach out to Megan and ask if Megan is able to kick off the release process.
 
 ### Hashicorp
 1. Confirm that the release branches are ready and the changelogs are merged - last week's onduty should have created them.

@@ -22,14 +22,9 @@ The `google` and `google-beta` providers release new minor versions approximatel
     * `git push origin vX.Y.Z`
 1. Wait until the previous step is successful. Double-check `releases.hashicorp.com/terraform-provider-google-beta` shows the current release.
 1. Once the release is complete there should be a new commit in the release branch and a new tag for the version in master (ex: `v3.18.0`). Confirm before proceeding.
-1. After the release has been confirned, update the CHANGELOG in `master` for the TPG & TPGB repositories with the sections from the release branches from last week
+1. After the release has been confirmed, update the CHANGELOG in `master` for the TPG & TPGB repositories with the sections from the release branches from last week
     * All the correct changelog items should appear under the newly released header. ex: `## 3.18.0 (April 20, 2020)`
     * The top of the changelog should have the next unreleased version as a heading. ex: `## 3.19.0 (Unreleased)`
-1. Publish GitHub release (in TPG and TPGB repos)
-    * Go to [TPG releases](https://github.com/hashicorp/terraform-provider-google/releases) and [TPGB releases](https://github.com/hashicorp/terraform-provider-google-beta/releases)
-    * Select the released tag and then click the "Edit tag" button
-    * Update the “Release title” box to match the tag name
-    * Copy the notes from the repository's CHANGELOG into the release notes and “Publish release”
 
 ## On Wednesday (Bug On-Duty)
 

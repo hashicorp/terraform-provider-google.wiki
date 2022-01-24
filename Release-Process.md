@@ -22,11 +22,8 @@ The `google` and `google-beta` providers release new minor versions approximatel
     * `git push origin vX.Y.Z`
 1. Wait until the previous step is successful. Double-check `releases.hashicorp.com/terraform-provider-google-beta` shows the current release.
 1. Once the release is complete there should be a new commit in the release branch and a new tag for the version in master (ex: `v3.18.0`). Confirm before proceeding.
-1. After the release has been confirmed, update the CHANGELOG on the release branch TPG & TPGB repositories with the correct headers
+1. After the release has been confirmed, update the CHANGELOG on `master` branch TPG & TPGB repositories with the correct headers
     * The newly released header will need the correct release date. ex: `## 3.18.0 (April 20, 2020)`
-    * The top of the changelog should have the next unreleased version as a heading. ex: `## 3.19.0 (Unreleased)`
-1. Copy the CHANGELOG entries from the release branch into `master` for the TPG & TPGB repositories with the sections from the release branches from last week
-    * All the correct changelog items should appear under the newly released header. ex: `## 3.18.0 (April 20, 2020)`
     * The top of the changelog should have the next unreleased version as a heading. ex: `## 3.19.0 (Unreleased)`
 1. Copy the CHANGELOG entry (under the released header) and paste that into the release notes of the published GitHub release
     * The release workflow attempts this, but copies the entire changelog - we need to fix this, but this is the manual update in the meantime.

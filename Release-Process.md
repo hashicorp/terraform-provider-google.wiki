@@ -15,15 +15,14 @@ The `google` and `google-beta` providers release new minor versions approximatel
     * `git push origin vX.Y.Z`
 
    This will trigger a Github Action to run the release for the tagged commit.
-1. Wait until the previous step is successful. Double-check `releases.hashicorp.com/terraform-provider-google` shows the current release. Failure often requires manual cleanup so it's better to not cause manual work on multiple builds.
+1. Wait until the previous step is successful. Double-check [`releases.hashicorp.com/terraform-provider-google`](https://releases.hashicorp.com/terraform-provider-google) shows the current release. Failure often requires manual cleanup so it's better to not cause manual work on multiple builds.
 1. Once the release is complete there should be a new commit in the release branch and a new tag for the version in master (ex: `v3.18.0`). Confirm before proceeding.
 1. Kick off the release process for TPGB.
     * `git pull origin --tags`
     * `git checkout release-X.Y.Z`
     * `git tag vX.Y.Z`
     * `git push origin vX.Y.Z`
-1. Wait until the previous step is successful. Double-check `releases.hashicorp.com/terraform-provider-google-beta` shows the current release.
-1. Once the release is complete there should be a new commit in the release branch and a new tag for the version in master (ex: `v3.18.0`). Confirm before proceeding.
+1. Wait until the previous step is successful. Double-check [`releases.hashicorp.com/terraform-provider-google-beta`](https://releases.hashicorp.com/terraform-provider-google-beta) shows the current release.
 1. After the release has been confirmed, update the CHANGELOG on `master` branch TPG & TPGB repositories with the correct headers
     * The newly released header will need the correct release date. ex: `## 3.18.0 (April 20, 2020)`
     * The top of the changelog should have the next unreleased version as a heading. ex: `## 3.19.0 (Unreleased)`

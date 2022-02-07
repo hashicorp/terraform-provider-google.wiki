@@ -21,6 +21,8 @@ The `google` and `google-beta` providers release new minor versions approximatel
     * `git checkout release-X.Y.Z`
     * `git tag vX.Y.Z`
     * `git push origin vX.Y.Z`
+
+   This will trigger a Github Action to run the release for the tagged commit.
 1. Wait until the previous step is successful. Double-check [`releases.hashicorp.com/terraform-provider-google-beta`](https://releases.hashicorp.com/terraform-provider-google-beta) shows the current release.
 1. After the release has been confirmed, update the CHANGELOG on `master` branch TPG & TPGB repositories with the correct headers
     * The newly released header will need the correct release date. ex: `## 3.18.0 (April 20, 2020)`

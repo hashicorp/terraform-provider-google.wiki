@@ -16,7 +16,6 @@ The `google` and `google-beta` providers release new minor versions approximatel
 
    This will trigger a Github Action to run the release for the tagged commit.
 1. Wait until the previous step is successful. Double-check [`releases.hashicorp.com/terraform-provider-google`](https://releases.hashicorp.com/terraform-provider-google) shows the current release. Failure often requires manual cleanup so it's better to not cause manual work on multiple builds.
-1. Once the release is complete there should be a new commit in the release branch and a new tag for the version in master (ex: `v3.18.0`). Confirm before proceeding.
 1. Kick off the release process for TPGB.
     * `git pull origin --tags`
     * `git checkout release-X.Y.Z`

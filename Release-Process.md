@@ -8,21 +8,21 @@ The `google` and `google-beta` providers release new minor versions approximatel
 
 ### Bug On-Duty
 1. Confirm that the release branches are ready and the changelogs are merged - last week's onduty should have created them.
-1. Kick off the release process for TPG.
-    * `git pull origin --tags`
+1. Kick off the release process for TPG, substituting the remote name for the provider repo if it is not `upstream` (typically `origin`)
+    * `git pull upstream --tags`
     * `git checkout release-X.Y.Z`
     * `git tag vX.Y.Z`
-    * `git push origin vX.Y.Z`
+    * `git push upstream vX.Y.Z`
 
    This will trigger a Github Action to run the release for the tagged commit.
 1. Wait until the previous step is successful. Double-check [`releases.hashicorp.com/terraform-provider-google`](https://releases.hashicorp.com/terraform-provider-google) shows the current release. Failure often requires manual cleanup so it's better to not cause manual work on multiple builds.
 1. Confirm that the release notes for the [published GitHub release](https://github.com/hashicorp/terraform-provider-google/releases) are correct.
     * The release workflow currently copies the entire changelog into the release - we need to fix this, but this is the manual update in the meantime.
 1. Kick off the release process for TPGB.
-    * `git pull origin --tags`
+    * `git pull upstream --tags`
     * `git checkout release-X.Y.Z`
     * `git tag vX.Y.Z`
-    * `git push origin vX.Y.Z`
+    * `git push upstream vX.Y.Z`
 
    This will trigger a Github Action to run the release for the tagged commit.
 1. Wait until the previous step is successful. Double-check [`releases.hashicorp.com/terraform-provider-google-beta`](https://releases.hashicorp.com/terraform-provider-google-beta) shows the current release.

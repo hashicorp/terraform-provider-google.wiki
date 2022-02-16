@@ -8,7 +8,7 @@ The `google` and `google-beta` providers release new minor versions approximatel
 
 ### Bug On-Duty
 1. Confirm that the release branches are ready and the changelogs are merged - last week's onduty should have created them.
-1. Kick off the release process for TPG, substituting the remote name for the provider repo if it is not `upstream` (typically `origin`)
+1. Kick off the release process for TPG, substituting your remote name for the provider repo if it is not `upstream`, typically `origin`
     * `git pull upstream --tags`
     * `git checkout release-X.Y.Z`
     * `git tag vX.Y.Z`

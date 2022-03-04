@@ -49,12 +49,12 @@ MM_REPO="path/to/magic-modules"
 # No extra permissions needed
 export GITHUB_TOKEN=
 
-COMMIT_SHA_OF_LAST_RELEASE=`git merge-base master v${PREVIOUS_RELEASE_VERSION}`
+COMMIT_SHA_OF_LAST_RELEASE=`git merge-base main v${PREVIOUS_RELEASE_VERSION}`
 REPO_NAME=$(basename $(git rev-parse --show-toplevel))
-git pull $REMOTE master --tags; git checkout $COMMIT_SHA; git checkout -b release-$RELEASE_VERSION; git push -u $REMOTE release-$RELEASE_VERSION
+git pull $REMOTE main --tags; git checkout $COMMIT_SHA; git checkout -b release-$RELEASE_VERSION; git push -u $REMOTE release-$RELEASE_VERSION
 COMMIT_SHA_OF_LAST_COMMIT_IN_CURRENT_RELEASE=`git rev-list -n 1 HEAD`
 go get github.com/paultyng/changelog-gen@master
-changelog-gen -repo $REPO_NAME -owner hashicorp -changelog ${MM_REPO}/.ci/changelog.tmpl -releasenote ${MM_REPO}/.ci/release-note.tmpl -no-note-label "changelog: no-release-note" $COMMIT_SHA_OF_LAST_RELEASE $COMMIT_SHA_OF_LAST_COMMIT_IN_CURRENT_RELEASE
+changelog-gen -repo $REPO_NAME -branch main -owner hashicorp -changelog ${MM_REPO}/.ci/changelog.tmpl -releasenote ${MM_REPO}/.ci/release-note.tmpl -no-note-label "changelog: no-release-note" $COMMIT_SHA_OF_LAST_RELEASE $COMMIT_SHA_OF_LAST_COMMIT_IN_CURRENT_RELEASE
 open https://github.com/hashicorp/$REPO_NAME/edit/release-$RELEASE_VERSION/CHANGELOG.md  # mac-only?
 ```
 

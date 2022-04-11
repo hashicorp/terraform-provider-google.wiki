@@ -40,22 +40,24 @@ The `google` and `google-beta` providers release new minor versions approximatel
 
 ```
 # Fill these in
-COMMIT_SHA= # build.vcs.number
-RELEASE_VERSION=3.37.0
-PREVIOUS_RELEASE_VERSION=3.36.0
-REMOTE=upstream # or origin, or whatever you call the remote for this repo
+# COMMIT_SHA is build.vcs.number in TeamCity
+COMMIT_SHA= 
+RELEASE_VERSION=4.XX.0
+PREVIOUS_RELEASE_VERSION=4.XX.0
+# REMOTE is the name of the primary repo's remote on your machine. Typically `upstream` or `origin`
+REMOTE=upstream 
 MM_REPO="path/to/magic-modules"
-# https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token
-# No extra permissions needed
+# https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token, no permissions
 export GITHUB_TOKEN=
 
 COMMIT_SHA_OF_LAST_RELEASE=`git merge-base main v${PREVIOUS_RELEASE_VERSION}`
 REPO_NAME=$(basename $(git rev-parse --show-toplevel))
-git pull $REMOTE main --tags; git checkout $COMMIT_SHA; git checkout -b release-$RELEASE_VERSION; git push -u $REMOTE release-$RELEASE_VERSION
+# use [ -n "$COMMIT_SHA" ] to make sure COMMIT_SHA is set, `git checkout` is a valid command on its own
+git pull $REMOTE main --tags && [ -n "$COMMIT_SHA" ] && git checkout $COMMIT_SHA && git checkout -b release-$RELEASE_VERSION && git push -u $REMOTE release-$RELEASE_VERSION
 COMMIT_SHA_OF_LAST_COMMIT_IN_CURRENT_RELEASE=`git rev-list -n 1 HEAD`
 go get github.com/paultyng/changelog-gen@master
 changelog-gen -repo $REPO_NAME -branch main -owner hashicorp -changelog ${MM_REPO}/.ci/changelog.tmpl -releasenote ${MM_REPO}/.ci/release-note.tmpl -no-note-label "changelog: no-release-note" $COMMIT_SHA_OF_LAST_RELEASE $COMMIT_SHA_OF_LAST_COMMIT_IN_CURRENT_RELEASE
-open https://github.com/hashicorp/$REPO_NAME/edit/release-$RELEASE_VERSION/CHANGELOG.md  # mac-only?
+open https://github.com/hashicorp/$REPO_NAME/edit/release-$RELEASE_VERSION/CHANGELOG.md
 ```
 
 3. We want to be reasonably confident that new releases are not introducing new bugs. Go through every test failure in the nightly builds for both GA and Beta. In general, they will fall into the following categories:

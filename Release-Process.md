@@ -28,7 +28,7 @@ The `google` and `google-beta` providers release new minor versions approximatel
 1. Wait until the previous step is successful. Double-check [`releases.hashicorp.com/terraform-provider-google-beta`](https://releases.hashicorp.com/terraform-provider-google-beta) shows the current release.
 1. Confirm that the release notes for the [published GitHub release](https://github.com/hashicorp/terraform-provider-google-beta/releases) are correct.
     * The release workflow currently copies the entire changelog into the release - we need to fix this, but this is the manual update in the meantime.
-1. After the release has been confirmed, update the CHANGELOG on `master` branch TPG & TPGB repositories with the correct headers
+1. After the release has been confirmed, update the CHANGELOG on `main` branch TPG & TPGB repositories with the correct headers
     * The newly released header will need the correct release date. ex: `## 3.18.0 (April 20, 2020)`
     * The top of the changelog should have the next unreleased version as a heading. ex: `## 3.19.0 (Unreleased)`
 
@@ -123,7 +123,7 @@ Releasing a backport immediately before another major release is especially dang
 ## Cutting a backport
 
 1. Create a `release-X.Y.Z+1` based off the last release in the major release series.
-2. Apply the backported commit with `git cherry-pick {{SHA}}` based off of the merged commit on `master`.
+2. Apply the backported commit with `git cherry-pick {{SHA}}` based off of the merged commit on `main`.
 3. Add an appropriate changelog. Add a note including which future release includes the fix. eg: `2.20.3 is a backport release, and some changes will not appear in 3.X series releases until 3.11.0.`.
 4. Update the upgrade guide for that release with the same note.
 5. When releasing a backport to `2.20.X`, replace `PROTOCOL_VERSION` and `PROTOCOL_VERSIONS` in `/tcrelease` with `PROTOCOL_VERSION=4 PROTOCOL_VERSIONS="4.0, 5.0"` (the space between 4.0, 5.0 is very important!)

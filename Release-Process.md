@@ -39,16 +39,19 @@ The `google` and `google-beta` providers release new minor versions approximatel
 1. For each repository, run the following release-cutting script, filling in values as appropriate.
 
 ```
-# Fill these in
+# Fixed values- consider setting them in `.bash_profile` or `bashrc`
+# REMOTE is the name of the primary repo's remote on your machine. Typically `upstream` or `origin`
+REMOTE=upstream
+# MM_REPO should point to your checked-out copy of the GoogleCloudPlatform/magic-modules repo
+MM_REPO="path/to/magic-modules"
+# https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token, no permissions
+export GITHUB_TOKEN=
+
+# Fill these in each time
 # COMMIT_SHA is build.vcs.number in TeamCity
 COMMIT_SHA= 
 RELEASE_VERSION=4.XX.0
 PREVIOUS_RELEASE_VERSION=4.XX.0
-# REMOTE is the name of the primary repo's remote on your machine. Typically `upstream` or `origin`
-REMOTE=upstream 
-MM_REPO="path/to/magic-modules"
-# https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token, no permissions
-export GITHUB_TOKEN=
 
 COMMIT_SHA_OF_LAST_RELEASE=`git merge-base main v${PREVIOUS_RELEASE_VERSION}`
 REPO_NAME=$(basename $(git rev-parse --show-toplevel))

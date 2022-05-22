@@ -14,3 +14,7 @@ Google provider releases are made every week on Monday close to EOD in Pacific t
 You can monitor the release pages for the appropriate provider ([google (GA)](https://github.com/hashicorp/terraform-provider-google/releases) or [google-beta](https://github.com/hashicorp/terraform-provider-google-beta/releases)) to determine if a weekly release cut is made, or a specific feature is included. We do not provide tracking bugs as part of our release process, nor tracking for individual features' release.
 
 We cut our release branch on Tuesday nights, and release the following Monday. This means that any code change that is merged on a Monday or Tuesday will be released the following Monday, and any change that is merged W-F will be released the Monday after.
+
+## Use the beta provider
+
+If you want to use beta provider, `provider = google-beta` should be set explicitly on each resource, even if you’ve already added  the beta provider in the `required_providers` block or only defined a `google-beta` provider block. For more information, please refer to https://registry.terraform.io/providers/hashicorp/google/latest/docs/guides/provider_versions#using-the-google-beta-provider

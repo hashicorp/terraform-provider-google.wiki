@@ -1,5 +1,3 @@
-# FAQ
-
 ## Does the provider have support for ____?
 
 Resources in the provider tend to match up with the resource name in the REST API for a product. The [Provider Documentation](https://registry.terraform.io/providers/hashicorp/google/latest/docs) lists all resources available in the most recent version of the provider.
@@ -7,7 +5,7 @@ Resources in the provider tend to match up with the resource name in the REST AP
 Note that not all GCP functionality makes sense to be added to Terraform. For something to make sense, it must:
 
 * **have an associated REST API**: To add it to the google or google-beta provider, that API must be publicly-accessible.
-* be able to be represented declaratively and idempotently: Long-lived infrastructure is a good fit for Terraform. Short-lived jobs are not, as it's not clear what the intent is if applied multiple times.
+* **be able to be represented declaratively and idempotently**: Long-lived infrastructure is a good fit for Terraform. Short-lived jobs are not, as it's not clear what the intent is if applied multiple times.
 
 ## I've made a change to the providers. When will the feature be released?
 

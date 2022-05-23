@@ -17,4 +17,4 @@ We cut our release branch on Tuesday nights, and release the following Monday. T
 
 ## Use the beta provider
 
-If you want to use beta provider, `provider = google-beta` should be set explicitly on each resource, even if you’ve already added  the beta provider in the `required_providers` block or only defined a `google-beta` provider block. For more information, please refer to https://registry.terraform.io/providers/hashicorp/google/latest/docs/guides/provider_versions#using-the-google-beta-provider
+If you want to use beta provider, `provider = google-beta` should be set explicitly on every resource, even if you’ve only defined a `google-beta` provider block or you've already added  the beta provider in the `required_providers` block. For more information, please refer to https://registry.terraform.io/providers/hashicorp/google/latest/docs/guides/provider_versions#using-the-google-beta-provider

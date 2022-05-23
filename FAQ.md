@@ -18,7 +18,7 @@ We cut our release branch on Tuesday nights, and release the following Monday. T
 
 ## Using the beta provider
 
-If you want to use beta provider, `provider = google-beta` should be set explicitly on every resource, even if you’ve only defined a `google-beta` provider block or you've already added  the beta provider in the `required_providers` block. Please refer to https://registry.terraform.io/providers/hashicorp/google/latest/docs/guides/provider_versions#using-the-google-beta-provider for more detailed information.
+If you want to use beta provider, `provider = google-beta` should be set explicitly on every resource, even if you’ve only defined a `google-beta` provider block or you've already added  the beta provider in the `required_providers` block. Please refer to [Google Provider Versions](https://registry.terraform.io/providers/hashicorp/google/latest/docs/guides/provider_versions#using-the-google-beta-provider) for more detailed information.
 
 
 ## What is the difference between the attribute `id` and `project_id` in the `google_project` resource and which one should I use?

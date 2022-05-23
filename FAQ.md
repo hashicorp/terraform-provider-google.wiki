@@ -30,7 +30,7 @@ Please refer to [Google Provider Versions](https://registry.terraform.io/provide
 </details>
 
 <details>
-  <summary><h3> What is the difference between <code>id</code> and <code>project_id</code> in the <code>google_project</code> resource? Which one should I use?</h3></summary>
+  <summary><h3> What is the difference between <code>id</code> and <code>project_id</code> in the <code>google_project</code> resource?<br> Which one should I use?</h3></summary>
 
 `id` is an identifier for the project with the format `projects/{{project}}`, while `project_id` is the real project ID with the format `{{project}}`. 
 

@@ -4,9 +4,10 @@ The `google` and `google-beta` providers release new minor versions approximatel
 
 # Running a release
 
+Releases are run by the Bug Onduty, releasing the prior BOD's tag on the Monday of their BOD week, and creating a new tag for the next week on Wednesday.
+
 ## On Monday
 
-### Bug On-Duty
 1. Confirm that the release branches are ready and the changelogs are merged - last week's onduty should have created them.
 1. Kick off the release process for TPG, substituting your remote name for the provider repo if it is not `upstream`, typically `origin`
     * `git pull upstream --tags`
@@ -32,7 +33,7 @@ The `google` and `google-beta` providers release new minor versions approximatel
     * The newly released header will need the correct release date. ex: `## 3.18.0 (April 20, 2020)`
     * The top of the changelog should have the next unreleased version as a heading. ex: `## 3.19.0 (Unreleased)`
 
-## On Wednesday (Bug On-Duty)
+## On Wednesday
 
 1. Open the builds from this morning for the [GA](https://ci-oss.hashicorp.engineering/viewType.html?buildTypeId=GoogleCloud_ProviderGoogleCloudGoogleProject) and [Beta](https://ci-oss.hashicorp.engineering/viewType.html?buildTypeId=GoogleCloudBeta_ProviderGoogleCloudBetaGoogleProject) providers.
    - Search for "build.vcs.number" in the Parameters tab to find out what commit SHA the nightly build ran. (It will be under Actual Parameters on Agent.)

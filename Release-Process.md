@@ -18,7 +18,7 @@ Releases are run by the Bug Onduty, releasing the prior BOD's tag on the Monday 
    This will trigger a Github Action to run the release for the tagged commit.
 1. Wait until the previous step is successful. Double-check [`releases.hashicorp.com/terraform-provider-google`](https://releases.hashicorp.com/terraform-provider-google) shows the current release. Failure often requires manual cleanup so it's better to not cause manual work on multiple builds.
 1. Confirm that the release notes for the [published GitHub release](https://github.com/hashicorp/terraform-provider-google/releases) are correct.
-    * The release workflow currently copies the entire changelog into the release - we need to fix this, but this is the manual update in the meantime.
+    * The release workflow creates the release notes automatically from the CHANGELOG, and relies on it being in a [standardised format](https://developer.hashicorp.com/terraform/plugin/sdkv2/best-practices/versioning#changelog-specification).
 1. Kick off the release process for TPGB.
     * `git pull upstream --tags`
     * `git checkout release-X.Y.Z`

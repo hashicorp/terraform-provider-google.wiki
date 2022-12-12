@@ -4,4 +4,4 @@ GitHub issues raised against this repository are subject to community support fr
 
 Particularly, this applies if you've raised an issue with a TAM, product PM, or other internal contact and the associated GitHub issue does *not* have a priority label or [issuetracker](https://cloud.google.com/support/docs/issue-trackers) link to reflect that the provider team is aware of the request.
 
-If your contacts are unfamiliar with Terraform / the provider, you can also refer them to `go/terraform-faq` and `go/terraform-google-provider` as links to an internal page with more context.
+If your contacts are unfamiliar with Terraform / the provider, you can also refer them to `go/terraform-faq` for an internal page with more context.

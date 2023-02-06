@@ -82,6 +82,9 @@ Using this commit is necessary to get a version that supports the `-no-note-labe
      - Starting with a service, but including it within `` marks (this was a case of mistaken guidance telling people the wrong thing)
      - Not using the past tense--a changelog is read from the perspective of a user looking for what we did in a release, and so should be written in past tense
      - Not describing the change from a user’s perspective. Our user’s don’t know what “computed” means, so it’s not helpful to tell them we made a field computed in a release. A better way to phrase it is to focus on the user impact: “fixed spurious diffs in `google_compute_instance` when no description is set”.
+   - After fixing style violations, make sure that the entries in each section are ordered alphabetically
+   - Make sure to only include beta-only release notes in the terraform-provider-google-beta CHANGELOG
+     - When you do include them, remove `(beta)` from the end of any beta-only release notes
 1. Double-check for semver compliance--make sure we’re not accidentally releasing breaking changes as part of a minor release, etc.
 1. Send the PR against the release branch to the team, allowing them to review the changelog. Ensure that you respond to comments and merge it before Friday so that the bug onduty next week is not delayed.
 

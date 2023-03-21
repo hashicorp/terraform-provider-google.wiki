@@ -9,6 +9,9 @@ Releases are run by the Bug Onduty, releasing the prior BOD's tag on the Monday 
 ## On Monday
 
 1. Confirm that the release branches are ready and the changelogs are merged - last week's onduty should have created them.
+    * Check that the latest commit SHA on the release branch matches the TeamCity build number for the Tuesday night (Wednesday morning) run
+    * Check the style of the changelog (the [On Wednesday section](https://github.com/hashicorp/terraform-provider-google/wiki/Release-Process#on-wednesday) has a bullet point with common violations to look for)
+    * Merge the changelog PRs
 1. Kick off the release process for TPG, substituting your remote name for the provider repo if it is not `upstream`, typically `origin`
     * `git pull upstream --tags`
     * `git checkout release-X.Y.Z`
@@ -30,6 +33,7 @@ Releases are run by the Bug Onduty, releasing the prior BOD's tag on the Monday 
 1. Confirm that the release notes for the [published GitHub release](https://github.com/hashicorp/terraform-provider-google-beta/releases) are correct.
     * The release workflow creates the release notes automatically from the CHANGELOG, and relies on it being in a [standardised format](https://developer.hashicorp.com/terraform/plugin/sdkv2/best-practices/versioning#changelog-specification).
 1. After the release has been confirmed, update the CHANGELOG on `main` branch TPG & TPGB repositories with the correct headers
+    * The simplest way to make this change is to use the GitHub UI and commit directly to `main`: [TPG changelog](https://github.com/hashicorp/terraform-provider-google/edit/main/CHANGELOG.md) and [TPGB changelog](https://github.com/hashicorp/terraform-provider-google-beta/edit/main/CHANGELOG.md)
     * The newly released header will need the correct release date. ex: `## 3.18.0 (April 20, 2020)`
     * The top of the changelog should have the next unreleased version as a heading. ex: `## 3.19.0 (Unreleased)`
 

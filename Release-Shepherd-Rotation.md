@@ -35,6 +35,6 @@ As a 50% rotation, this should take around half of your time-at-desk. If you'll 
 
 ### Who should handle patch releases for GCP outages?
 
-Patch releases for current GCP outages are handled by the Google Oncall as defined in the [incident response policy](https://docs.google.com/document/d/1FluXbHKG4lLrm_bNZ70U7oW9QoqI2-HgLN-Ja-WD5fI/edit?usp=sharing&resourcekey=0-6VD6wLm6PnWzDwAYWK2GOg). However, if they determine that additional help is required, they may enlist you to drive the patch.
+Patch releases for current GCP outages are handled by the Google Oncall as defined in the [incident response policy](https://docs.google.com/document/d/1FluXbHKG4lLrm_bNZ70U7oW9QoqI2-HgLN-Ja-WD5fI/edit?usp=sharing&resourcekey=0-6VD6wLm6PnWzDwAYWK2GOg). However, if they determine that additional help is required, they may enlist the release shepherd to drive the patch.
 
 If the oncall determines that a change doesn't need a patch but we will want to cherrypick it (for example, if there's a major outage on a Friday), the release shepherd will own cherrypicking it.

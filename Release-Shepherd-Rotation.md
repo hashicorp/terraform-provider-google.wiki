@@ -6,26 +6,26 @@ The current schedule can be [viewed in PagerDuty](https://hashicorp-google.pager
 
 ### Monday morning
 
-* [ ] Run the release based on last week's shepherd's release cut: https://github.com/hashicorp/terraform-provider-google/wiki/Release-Process#on-monday
+* Run the release based on last week's shepherd's release cut: https://github.com/hashicorp/terraform-provider-google/wiki/Release-Process#on-monday
 
 ### Tuesday midday
 
-* [ ] Check recently filed bugs for issues coming from the new release and flag them with the oncall. Evaluate whether a patch release is needed.
+* Check recently filed bugs for issues coming from the new release and flag them with the oncall. Evaluate whether a patch release is needed.
     * If the oncall has not picked up the issue, you should consider addressing it.
 
 ### Wednesday midday
 
-* [ ] Cut the release for next week: https://github.com/hashicorp/terraform-provider-google/wiki/Release-Process#on-wednesday
+* Cut the release for next week: https://github.com/hashicorp/terraform-provider-google/wiki/Release-Process#on-wednesday
 
 ## Daily responsibilities
 
-* [ ] Check nightly test runs for new issues that would block the next release or currently cut release and resolve them
+* Check nightly test runs for new issues that would block the next release or currently cut release and resolve them
     * For failures that will block cutting the next release, resolve them on main by fixing forward or rolling back changes as appropriate
     * For failures that will block the currently cut release from going out, evaluate [cherrypicking](https://github.com/hashicorp/terraform-provider-google/wiki/Release-Process#cherrypicking) them
-* [ ] Resolve (for services without `service/` labels) or label (for services with `service/` labels) failures in the nightly test results
+* Resolve (for services without `service/` labels) or label (for services with `service/` labels) failures in the nightly test results
     * If you're unable to resolve an issue, file a [`test-failure`](https://github.com/hashicorp/terraform-provider-google/issues/new?assignees=&labels=test+failure&projects=&template=10_test_failure.md&title=Failing+test%28s%29%3A+TestAccWhatever) issue. 
-* [ ] Check 2-3 recent PRs for unrelated or recurrent VCR failures and resolve them, filing a [`test-failure`](https://github.com/hashicorp/terraform-provider-google/issues/new?assignees=&labels=test+failure&projects=&template=10_test_failure.md&title=Failing+test%28s%29%3A+TestAccWhatever) issue if you are unable to.
-* [ ] If other responsibilities have been addressed, find old [`bug`](https://github.com/hashicorp/terraform-provider-google/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3Abug) or [`persistent-bug`](https://github.com/hashicorp/terraform-provider-google/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3Apersistent-bug+) issues and resolve them.
+* Check 2-3 recent PRs for unrelated or recurrent VCR failures and resolve them, filing a [`test-failure`](https://github.com/hashicorp/terraform-provider-google/issues/new?assignees=&labels=test+failure&projects=&template=10_test_failure.md&title=Failing+test%28s%29%3A+TestAccWhatever) issue if you are unable to.
+* If other responsibilities have been addressed, find old [`bug`](https://github.com/hashicorp/terraform-provider-google/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3Abug) or [`persistent-bug`](https://github.com/hashicorp/terraform-provider-google/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3Apersistent-bug+) issues and resolve them.
 
 ## FAQ
 

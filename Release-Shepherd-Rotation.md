@@ -10,7 +10,7 @@ The current schedule can be [viewed in PagerDuty](https://hashicorp-google.pager
 
 ### Tuesday midday
 
-* Check recently filed bugs for issues coming from the new release and flag them with the oncall. Evaluate whether a patch release is needed as discussed in the [incident response policy].
+* Check recently filed bugs for issues coming from the new release and flag them with the oncall. Evaluate whether a patch release is needed as discussed in the [incident response policy](https://docs.google.com/document/d/1FluXbHKG4lLrm_bNZ70U7oW9QoqI2-HgLN-Ja-WD5fI/edit?resourcekey=0-6VD6wLm6PnWzDwAYWK2GOg).
     * If the oncall has not picked up the issue, you should consider attempting to resolve it.
 
 ### Wednesday midday

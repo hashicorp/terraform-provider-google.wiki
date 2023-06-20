@@ -71,6 +71,8 @@ open https://github.com/hashicorp/$REPO_NAME/edit/release-$RELEASE_VERSION/CHANG
 Note: `go install github.com/paultyng/changelog-gen@91f787dc0cf1eedf016a444740cd28a4f1370e4` for Go 1.17+
 Using this commit is necessary to get a version that supports the `-no-note-label` flag.
 
+Note: If you see the following error: `zsh: command not found: changelog-gen`, make sure to change the shell from `zsh` to `bash`.
+
 3. We want to be reasonably confident that new releases are not introducing new bugs. Go through every test failure in the nightly builds for both GA and Beta. In general, they will fall into the following categories:
    - **Old bugs / test failures.** These are tests which have been failing consistently with the same error since prior to the previous release. Search for the test name (and/or error message and/or resource) in [Issues](https://github.com/hashicorp/terraform-provider-google/issues) and create an issue if none exists. Label as a bug if the underlying behavior is also broken, and as a "test failure" otherwise.
    - **Flakey tests.** These are tests which have been failing occasionally with the same error (or set of errors) for some time. It could be an issue with the test code, an inconsistent API response, or a quota issue. Search for the test name (and/or error message and/or resource) in [Issues](https://github.com/hashicorp/terraform-provider-google/issues) and create an issue if none exists. If you're not sure if a test is flakey, try to get it to pass in CI / locally. Label as "test failure"

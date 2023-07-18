@@ -6,6 +6,8 @@ The current schedule can be [viewed in PagerDuty](https://hashicorp-google.pager
 
 ### Monday morning
 
+* Check the release history for any patch releases and confirm they have been cherrypicked or handled
+  * Rarely, changes will already be present in the release branch (i.e. due to early patch releases) or won't make sense to migrate forward. In these cases, confirm explicitly with last week's oncall that they've been handled and that the new release will not regress.
 * Run the release based on last week's shepherd's release cut: https://github.com/hashicorp/terraform-provider-google/wiki/Release-Process#on-monday
 
 ### Tuesday midday
@@ -40,3 +42,9 @@ Patch releases for current GCP outages are handled by the Google Oncall as defin
 On the other hand, cherrypicks are generally handled by the release shepherd to ensure that they're the owner of the weekly minor release branch
 * If the oncall determines that a change doesn't need a patch but we will want to cherrypick it (for example, if there's a major outage on a Friday), the release shepherd will own cherrypicking it.
 * If the oncall makes a patch release, they'll work with the release shepherd to ensure that it's included in the next major release
+
+### Should I block the next minor release on an upcoming patch release?
+
+Regressions and incidents should not generally block the next minor release. If rolling out a new release without resolving a new regression introduced in the last release will break additional users we should cancel the release, and regressions that break the entire provider (such as provider initialization issues that impact many users) likely prompt a freeze until resolved ASAP through a patch. In case of ambiguity, discuss with the oncall and mutually agree on a resolution plan, then communicate that in chat. If the oncall is unavailable, substitute a TL.
+
+Note: In general, patches cut past midday Thursday are rare, and should be cherrypicked into the minor release rather than patched.

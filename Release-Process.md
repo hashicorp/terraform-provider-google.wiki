@@ -40,8 +40,13 @@ Releases are run by the Bug Onduty, releasing the prior BOD's tag on the Monday 
 
 ## On Wednesday
 
-1. Open the builds from this morning for the [GA](https://ci-oss.hashicorp.engineering/viewType.html?buildTypeId=GoogleCloud_ProviderGoogleCloudGoogleProject) and [Beta](https://ci-oss.hashicorp.engineering/viewType.html?buildTypeId=GoogleCloudBeta_ProviderGoogleCloudBetaGoogleProject) providers.
-   - Search for "build.vcs.number" in the Parameters tab to find out what commit SHA the nightly build ran. (It will be under Actual Parameters on Agent.)
+1. Identify the commit SHA used by the builds from this morning, for both TPG and TPGB.
+   - To do this, navigate to the [GA](https://hashicorp.teamcity.com/project/TerraformProviders_Google_NightlyTests) and [Beta](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleBeta_NightlyTests) providers' nightly test projects in TeamCity Cloud.
+   - Click on any of the package build configurations listed in a project to view its past builds.
+   - Find the build that was triggered on today's date.
+   - The commit SHA tested in the nightly tests for that provider can be found by either of these methods:
+      - Looking at the build's id ; all builds triggered in nightly tests set their id as the shortened version of the commit SHA
+      - Clicking on the build and searching for "build.vcs.number" in the Parameters tab
 1. For each repository, run the following release-cutting script, filling in values as appropriate.
 
 ```

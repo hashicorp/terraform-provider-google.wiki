@@ -79,10 +79,13 @@ Using this commit is necessary to get a version that supports the `-no-note-labe
 
 Note: If you see the following error: `zsh: command not found: changelog-gen`, make sure to change the shell from `zsh` to `bash`.
 
-3. We want to be reasonably confident that new releases are not introducing new bugs. Go through every test failure in the nightly builds for both GA and Beta. In general, they will fall into the following categories:
-   - **Old bugs / test failures.** These are tests which have been failing consistently with the same error since prior to the previous release. Search for the test name (and/or error message and/or resource) in [Issues](https://github.com/hashicorp/terraform-provider-google/issues) and create an issue if none exists. Label as a bug if the underlying behavior is also broken, and as a "test failure" otherwise.
-   - **Flakey tests.** These are tests which have been failing occasionally with the same error (or set of errors) for some time. It could be an issue with the test code, an inconsistent API response, or a quota issue. Search for the test name (and/or error message and/or resource) in [Issues](https://github.com/hashicorp/terraform-provider-google/issues) and create an issue if none exists. If you're not sure if a test is flakey, try to get it to pass in CI / locally. Label as "test failure"
-   - **New bugs.** This is a test which you can confirm is failing due to a change in behavior that is new to this release. If the bug meets the requirements for a cherry-pick: revert the change on the release branch, and open an [Issue](https://github.com/hashicorp/terraform-provider-google/issues) to fix the bug prior to the next release. Be sure to let next week's Bug Onduty know this has happened so that they can make sure the fix is put in place (or take necessary action otherwise.)
+3. We want to be reasonably confident that new releases are not introducing new bugs. Go through every test failure in the nightly builds for both GA and Beta:
+   - To see all test failures for a given nightly test run:
+      - Look at the Change Log tab for a given project ([GA Change Log](https://hashicorp.teamcity.com/project/TerraformProviders_Google_NightlyTests?projectTab=changeLog&showFiles=false&showGraph=true&showBuilds=true), [Beta Change Log](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleBeta_NightlyTests?projectTab=changeLog&showFiles=false&showGraph=true&showBuilds=true)) and find the commit used to cut the release for that provider. Click on the commit SHA and navigate to the `Problems & Tests` tab on the new page. The page will list all test failures linked to that change.
+   - In general, failing tests will fall into the following categories:
+      - **Old bugs / test failures.** These are tests which have been failing consistently with the same error since prior to the previous release. Search for the test name (and/or error message and/or resource) in [Issues](https://github.com/hashicorp/terraform-provider-google/issues) and create an issue if none exists. Label as a bug if the underlying behavior is also broken, and as a "test failure" otherwise.
+      - **Flakey tests.** These are tests which have been failing occasionally with the same error (or set of errors) for some time. It could be an issue with the test code, an inconsistent API response, or a quota issue. Search for the test name (and/or error message and/or resource) in [Issues](https://github.com/hashicorp/terraform-provider-google/issues) and create an issue if none exists. If you're not sure if a test is flakey, try to get it to pass in CI / locally. Label as "test failure"
+      - **New bugs.** This is a test which you can confirm is failing due to a change in behavior that is new to this release. If the bug meets the requirements for a cherry-pick: revert the change on the release branch, and open an [Issue](https://github.com/hashicorp/terraform-provider-google/issues) to fix the bug prior to the next release. Be sure to let next week's Bug Onduty know this has happened so that they can make sure the fix is put in place (or take necessary action otherwise.)
 1. Update the CHANGELOG as needed
    - Ask the team if you have questions about any of their changelogs
    - The generated changelog will have a section at the top for PRs it doesn’t know what to do with, which is any PR without the “changelog: no-release-note” label and without a release note or with an unrecognised release note type
@@ -98,7 +101,7 @@ Note: If you see the following error: `zsh: command not found: changelog-gen`, m
    - Make sure to only include beta-only release notes in the terraform-provider-google-beta CHANGELOG
      - When you do include them, remove `(beta)` from the end of any beta-only release notes
 1. Double-check for semver compliance--make sure we’re not accidentally releasing breaking changes as part of a minor release, etc.
-1. Send the PR against the release branch to the team, allowing them to review the changelog. Ensure that you respond to comments and merge it before Friday so that the bug onduty next week is not delayed.
+1. Send the PR against the release branch to the team, allowing them to review the changelog. Ensure that you respond to comments and merge it before Friday so that the release shepherd next week is not delayed.
 
 # Cherrypicking
 

@@ -6,7 +6,7 @@ The current schedule can be [viewed in PagerDuty](https://hashicorp-google.pager
 
 ### Monday morning
 
-* Check the release history for any patch releases and confirm they have been cherrypicked or handled
+* Check the [release history](https://github.com/hashicorp/terraform-provider-google/releases) for any patch releases and confirm they have been cherrypicked or handled
   * Rarely, changes will already be present in the release branch (i.e. due to early patch releases) or won't make sense to migrate forward. In these cases, confirm explicitly with last week's oncall that they've been handled and that the new release will not regress.
 * Run the release based on last week's shepherd's release cut: https://github.com/hashicorp/terraform-provider-google/wiki/Release-Process#on-monday
 

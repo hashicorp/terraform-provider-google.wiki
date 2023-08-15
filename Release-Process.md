@@ -29,7 +29,7 @@ Releases are run by the Bug Onduty, releasing the prior BOD's tag on the Monday 
     * `git tag vX.Y.Z`
     * `git push upstream vX.Y.Z`
 
-   This will trigger a Github Action to run the release for the tagged commit.
+   This will trigger a [Github Action](https://github.com/hashicorp/terraform-provider-google-beta/actions/workflows/release.yml) to run the release for the tagged commit.
 1. Wait until the previous step is successful. Double-check [`releases.hashicorp.com/terraform-provider-google-beta`](https://releases.hashicorp.com/terraform-provider-google-beta) shows the current release.
 1. Confirm that the release notes for the [published GitHub release](https://github.com/hashicorp/terraform-provider-google-beta/releases) are correct.
     * The release workflow creates the release notes automatically from the CHANGELOG, and relies on it being in a [standardised format](https://developer.hashicorp.com/terraform/plugin/sdkv2/best-practices/versioning#changelog-specification).

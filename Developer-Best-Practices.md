@@ -122,7 +122,7 @@ Certain circumstances (panics, failed deletes, etc.) will leave behind dangling 
 
 Sweepers run by using the -sweep and -sweep-run TESTARGS flags:
 ```
-make testacc TEST=./google TESTARGS='-sweep=us-central1 -sweep-run=<sweeper-name-here>'
+make testacc TEST=./google/sweeper TESTARGS='-sweep=us-central1 -sweep-run=<sweeper-name-here>'
 ```
 
 

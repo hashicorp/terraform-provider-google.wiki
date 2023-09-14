@@ -56,7 +56,7 @@ Note: In general, patches cut past midday Thursday are rare, and should be cherr
 ## Reading TeamCity results (WIP)
 
 1. Go to the "Change Log" page for the provider ([GA](https://hashicorp.teamcity.com/project/TerraformProviders_Google_NightlyTests?projectTab=changeLog&showFiles=false&showGraph=true&showBuilds=true#all-projects), [Beta](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleBeta_NightlyTests?projectTab=changeLog&showFiles=false&showGraph=true&showBuilds=true#all-projects)) and select the target commit based on the merge date (circled). Click on the commit SHA on the right side of the row (arrow):
-![image](https://github.com/hashicorp/terraform-provider-google/assets/2080520/7f68147e-94aa-4bf5-b1e8-86045ac38b04)
+![image](https://github.com/hashicorp/terraform-provider-google/assets/2080520/4f7ed5e3-ced4-4aba-894c-a0d31e7a0567)
 
 1. Click "Problems and Tests" on the page that you navigated to. Verify that the start of the "Revision" value and the short SHA from the build match:
 ![image](https://github.com/hashicorp/terraform-provider-google/assets/2080520/2fa256ef-267a-44c8-8d7f-2504a2708901)

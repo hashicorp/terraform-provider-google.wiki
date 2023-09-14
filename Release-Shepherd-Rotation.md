@@ -61,7 +61,12 @@ Note: In general, patches cut past midday Thursday are rare, and should be cherr
 1. Click "Problems and Tests" on the page that you navigated to. Verify that the start of the "Revision" value and the short SHA from the build match:
 ![image](https://github.com/hashicorp/terraform-provider-google/assets/2080520/2fa256ef-267a-44c8-8d7f-2504a2708901)
 
-1. Scroll to the "X Failed Tests, Y new" table to view the results for all packages at once
+1. Scroll to the "X Failed Tests, Y new" table, click "Show all X items" at the bottom of the table and then "Expand All" at the top to view the results for all packages at once:
+
+![image](https://github.com/hashicorp/terraform-provider-google/assets/2080520/5e8c861e-efa4-4d78-94b9-9931eb5ec39c)
+
+
+
 
 
 

@@ -52,3 +52,16 @@ On the other hand, cherrypicks are generally handled by the release shepherd to 
 Regressions and incidents should not generally block the next minor release. If rolling out a new release without resolving a new regression introduced in the last release will break additional users we should cancel the release, and regressions that break the entire provider (such as provider initialization issues that impact many users) likely prompt a freeze until resolved ASAP through a patch. In case of ambiguity, discuss with the oncall and mutually agree on a resolution plan, then communicate that in chat. If the oncall is unavailable, substitute a TL.
 
 Note: In general, patches cut past midday Thursday are rare, and should be cherrypicked into the minor release rather than patched.
+
+## Reading TeamCity results (WIP)
+
+1. Go to the "Change Log" page for the provider ([GA](https://hashicorp.teamcity.com/project/TerraformProviders_Google_NightlyTests?projectTab=changeLog&showFiles=false&showGraph=true&showBuilds=true#all-projects), [Beta](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleBeta_NightlyTests?projectTab=changeLog&showFiles=false&showGraph=true&showBuilds=true#all-projects)) and select the target commit based on the merge date (circled). Click on the commit SHA on the right side of the row (arrow):
+![image](https://github.com/hashicorp/terraform-provider-google/assets/2080520/7f68147e-94aa-4bf5-b1e8-86045ac38b04)
+
+1. Click "Problems and Tests" on the page that you navigated to. Verify that the start of the "Revision" value and the short SHA from the build match:
+![image](https://github.com/hashicorp/terraform-provider-google/assets/2080520/2fa256ef-267a-44c8-8d7f-2504a2708901)
+
+1. Scroll to the "X Failed Tests, Y new" table to view the results for all packages at once
+
+
+

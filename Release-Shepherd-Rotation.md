@@ -23,7 +23,6 @@ The current schedule can be [viewed in PagerDuty](https://hashicorp-google.pager
 
 * Check nightly test runs for new issues that would block the next release or currently cut release and resolve them
     * Nightly tests* can be found here: [GA](https://hashicorp.teamcity.com/project/TerraformProviders_Google_NightlyTests), [Beta](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleBeta_NightlyTests)
-        * NOTE: In preparation for 5.0.0 we test the feature branches for the major release some days of the week ([GA on Thurs](https://hashicorp.teamcity.com/project/TerraformProviders_Google_MajorRelease500), [Beta on Fri](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleBeta_MajorRelease500)). This means that the nightly tests run against main branch will not run on those days.
     * For failures that will block cutting the next release, resolve them on main by fixing forward or rolling back changes as appropriate
     * For failures that will block the currently cut release from going out, evaluate [cherrypicking](https://github.com/hashicorp/terraform-provider-google/wiki/Release-Process#cherrypicking) them
 * Resolve (for services without `service/` labels) or label (for services with `service/` labels) failures in the nightly test results

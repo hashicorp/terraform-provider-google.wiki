@@ -38,5 +38,75 @@ Please refer to [Google Provider Versions](https://registry.terraform.io/provide
 </details>
 
 
+<details>
+  <summary><h3> How do I update the Go version used by the Terraform providers `google` and `google-beta`?</h3></summary>
+
+Currently the process to update the Go version can be achieved in 3 PRs.
+
+**1) Update terraform-google-conversion**
+The first, smallest PR to prepare is updating go.mod and go.sum in [terraform-google-conversion](https://github.com/GoogleCloudPlatform/terraform-google-conversion):
+- Create a new branch in GoogleCloudPlatform/terraform-google-conversion or your fork
+- Edit the [go.mod file](https://github.com/GoogleCloudPlatform/terraform-google-conversion/blob/main/go.mod) to include the new Go version
+- Run `go mod tidy` to update the go.sum file, given the new Go version
+- Commit those changes using conventional commits, e.g. `chore: update to Go 1.21`. 
+
+Don't merge this PR yet, see the section on merge order below.
+
+This PR is necessary because the go.mod and go.sum files of TGC aren't controlled by magic-modules. See this issue for details: https://github.com/hashicorp/terraform-provider-google/issues/17480
+
+**2) Update magic-modules: Dockerfiles**
+
+The second and third PRs are in GoogleCloudPlatform/magic-modules.
+
+The second PR will update the Dockerfiles used in CI. You will need to perform updates like this:
+- Create a new branch in GoogleCloudPlatform/magic-modules
+- Edit `.ci/containers/build-environment/Dockerfile` to reference the new Go version
+- Edit `.ci/containers/go-plus/Dockerfile` to reference the new Go version
+- Commit those changes, and open a PR containing only changes to the Dockerfiles.
+
+Don't merge this PR yet, see the section on merge order below.
+
+Example diffs expected in this step [from this past example](https://github.com/GoogleCloudPlatform/magic-modules/pull/10175):
+
+```diff
+-FROM golang:1.20-bullseye AS builder
++FROM golang:1.21-bullseye AS builder
+```
+
+**2) Update magic-modules: Everything that uses the container images**
+
+The third PR will update the code that uses the containers made from the Dockerfiles above:
+- Create a new branch in GoogleCloudPlatform/magic-modules
+- Update the go.mo, go.sum, and .go-version files in the TPG and TPGB downstream repos
+    - Update go.mod in your local clone of hashicorp/terraform-provider-google to contain the new Go version
+    - Run `go mod tidy` in the project root to update go.sum
+    - Copy the contents of the updated `go.mod` file into `mmv1/third_party/terraform/go.mod.erb` in magic-modules. Ensure `<% autogen_exception -%>` is still at the top of the file afterwards.
+    - Copy the contents of the updated `go.sum` file into `mmv1/third_party/terraform/go.sum` in magic-modules.
+    - Edit `mmv1/third_party/terraform/.go-version` to contain the new Go version. Note: this file impacts [the release process](https://github.com/hashicorp/terraform-provider-google/blob/2ccc543412f4266877fe6d7d020431c14d83b08c/.github/workflows/release.yml#L44) and also controls the Go version used in TeamCity to test the provider.
+- Update the GitHub Action workflows and other CI files in GoogleCloudPlatform/magic-modules used to test and build the providers
+    - This is a case where using a search feature in an IDE will help a lot.
+    - See this commit for a list of files, though this will fall out of date with time : https://github.com/GoogleCloudPlatform/magic-modules/pull/10169/commits/ce4773b8b3e946523c5cca1ce14112b1567dddcc
+- Update other tools that run in CI and in PR checks that need to be kept in sync with the Go version used by the provider
+    - For [every folder in the tools folder](https://github.com/GoogleCloudPlatform/magic-modules/tree/main/tools):
+        - Update go.mod to contain the new Go version
+        - If there is a go.sum file in that folder, also run `go mod tidy`
+- After completing the above, perform some cautionary global searches in the codebase for the old Go version string.
+- Commit all your changes from the above steps, and open a PR
+
+Don't merge this PR yet, see the section on merge order below.
+
+
+**Merge order**
+
+TBC following update to Go 1.21.
+
+Merge order is:
+1. Merge the PR updating Dockerfiles
+    - Merging this to main will result in a new version of the images being published
+2. Merge the PR updating everything else in magic-modules
+3. Merge the update to TGC
+
+
+</details>
 
 

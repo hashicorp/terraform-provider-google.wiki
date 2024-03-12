@@ -73,7 +73,7 @@ Example diffs expected in this step [from this past example](https://github.com/
 +FROM golang:1.21-bullseye AS builder
 ```
 
-**2) Update magic-modules: Everything that uses the container images**
+**3) Update magic-modules: Everything that uses the container images**
 
 The third PR will update the code that uses the containers made from the Dockerfiles above:
 - Create a new branch in GoogleCloudPlatform/magic-modules

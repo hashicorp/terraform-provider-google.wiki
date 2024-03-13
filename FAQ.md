@@ -95,6 +95,10 @@ The third PR will update the code that uses the containers made from the Dockerf
 
 Don't merge this PR yet, see the section on merge order below.
 
+**4) Update EAP provider and any internal downstream projects**
+
+These PR would be similar to the TGC PR above, and would be merged in the last bunch of PRs. 
+
 
 **Merge order**
 
@@ -105,6 +109,7 @@ Merge order is:
     - Merging this to main will result in a new version of the images being published
 2. Merge the PR updating everything else in magic-modules
 3. Merge the update to TGC
+4. Merge any updates to EAP provider + other downstreams 
 
 
 </details>

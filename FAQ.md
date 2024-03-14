@@ -116,12 +116,12 @@ Once you're confident that no other merges will occur, follow these steps:
     - You can find information about this process by looking at Checks running on your merge commit from (1) on main. Cloud Build pipelines triggered by your merge will show images being built and published.
     - Alternatively, wait for a new image version to be listed in Container Registry.
 - Once new images are published and automatically tagged as `latest` you can continue.
-- Merge the second PR (2) updating everything besides Dockerfiles into main in magic-modules.
-- Immediately afterwards, merge the PR that updates go.mod in TGC (3).
-    - (3) needs to be merged in time for when automation triggered by merging (2) syncs code with TGC.
+- Merge the PR that updates go.mod in TGC (2).
 - Similarly, merge other PRs updating the EAP provider and other downstreams.
+- Merge the PR updating everything besides Dockerfiles into main in magic-modules (3).
+    - Automation triggered by merging (3) will use code from downstreams when performing syncs. This is why we perform direct updates to downstreams before this merge.
 
-Monitor the CI triggered by merging (2) and make sure it gets through all steps that sync with the downstreams.
+Monitor the CI triggered by merging (3) and make sure it gets through all steps that sync with the downstreams.
 
 Afterwards it would be good to monitor merging of the next PR to ensure everything behaves as expected.
 

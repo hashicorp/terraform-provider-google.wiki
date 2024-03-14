@@ -41,27 +41,16 @@ Please refer to [Google Provider Versions](https://registry.terraform.io/provide
 <details>
   <summary><h3> How do I update the Go version used by the Terraform providers `google` and `google-beta`?</h3></summary>
 
-Currently the process to update the Go version can be achieved in 3 PRs.
+Currently the process to update the Go version requires multiple PRs, across more than one repository.
 
-**1) Update terraform-google-conversion**
-The first, smallest PR to prepare is updating go.mod and go.sum in [terraform-google-conversion](https://github.com/GoogleCloudPlatform/terraform-google-conversion):
-- Create a new branch in GoogleCloudPlatform/terraform-google-conversion or your fork
-- Edit the [go.mod file](https://github.com/GoogleCloudPlatform/terraform-google-conversion/blob/main/go.mod) to include the new Go version
-- Run `go mod tidy` to update the go.sum file, given the new Go version
-- Commit those changes using conventional commits, e.g. `chore: update to Go 1.21`. 
+Below we describe the PRs to prepare, and then there's a section describing how these should be merged.
 
-Don't merge this PR yet, see the section on merge order below.
+**1) Update Dockerfiles in GoogleCloudPlatform/magic-modules**
 
-This PR is necessary because the go.mod and go.sum files of TGC aren't controlled by magic-modules. See this issue for details: https://github.com/hashicorp/terraform-provider-google/issues/17480
-
-**2) Update magic-modules: Dockerfiles**
-
-The second and third PRs are in GoogleCloudPlatform/magic-modules.
-
-The second PR will update the Dockerfiles used in CI. You will need to perform updates like this:
 - Create a new branch in GoogleCloudPlatform/magic-modules
 - Edit `.ci/containers/build-environment/Dockerfile` to reference the new Go version
 - Edit `.ci/containers/go-plus/Dockerfile` to reference the new Go version
+- If there are newer Dockerfiles not mentioned here inspect them too!
 - Commit those changes, and open a PR containing only changes to the Dockerfiles.
 
 Don't merge this PR yet, see the section on merge order below.
@@ -73,7 +62,9 @@ Example diffs expected in this step [from this past example](https://github.com/
 +FROM golang:1.21-bullseye AS builder
 ```
 
-**3) Update magic-modules: Everything that uses the container images**
+**2) Updates to CI, GHAs and other code in GoogleCloudPlatform/magic-modules**
+
+This step could be separated out to be CI & GHA and 'everything else', but it's ok to do them all in one PR.
 
 The third PR will update the code that uses the containers made from the Dockerfiles above:
 - Create a new branch in GoogleCloudPlatform/magic-modules
@@ -95,22 +86,44 @@ The third PR will update the code that uses the containers made from the Dockerf
 
 Don't merge this PR yet, see the section on merge order below.
 
-**4) Update EAP provider and any internal downstream projects**
+**3) Updates to go.mod files not controlled by GoogleCloudPlatform/magic-modules : GoogleCloudPlatform/terraform-google-conversion **
 
-These PR would be similar to the TGC PR above, and would be merged in the last bunch of PRs. 
+We need a PR to update go.mod and go.sum in [terraform-google-conversion](https://github.com/GoogleCloudPlatform/terraform-google-conversion):
+- Create a new branch in GoogleCloudPlatform/terraform-google-conversion or your fork
+- Edit the [go.mod file](https://github.com/GoogleCloudPlatform/terraform-google-conversion/blob/main/go.mod) to include the new Go version
+- Run `go mod tidy` to update the go.sum file, given the new Go version
+- Commit those changes using conventional commits, e.g. `chore: update to Go 1.21`. 
+
+Don't merge this PR yet, see the section on merge order below.
+
+This PR is necessary because the go.mod and go.sum files of TGC aren't controlled by magic-modules. See this issue for details: https://github.com/hashicorp/terraform-provider-google/issues/17480
+
+**4) Updates to go.mod files not controlled by GoogleCloudPlatform/magic-modules : EAP and any other downstreams from Magic Modules **
+
+I don't know details about these repositories and any quirks in how their go.mod and Go versions are managed. These PRs are likely to be in the same class as the TGC PR above.
 
 
 **Merge order**
 
-TBC following update to Go 1.21.
+**Ask everyone to pause making merges to main in GoogleCloudPlatform/magic-modules**. This is important because any PR unrelated to the Go version upgrade that is merged at the same time as the PRs above can experience a mismatch between the container images it's using and other code used by its Cloud Build runs.
 
-Merge order is:
-1. Merge the PR updating Dockerfiles
-    - Merging this to main will result in a new version of the images being published
-2. Merge the PR updating everything else in magic-modules
-3. Merge the update to TGC
-4. Merge any updates to EAP provider + other downstreams 
+An approach to handle this could be to pre-arrange a merge window of ~30 minutes that is shared with the wider team.
 
+Once you're confident that no other merges will occur, follow these steps:
+
+- Merge the first PR (1) to update Dockerfiles.
+- Wait for the new images to be published:
+    - You can find information about this process by looking at Checks running on your merge commit from (1) on main. Cloud Build pipelines triggered by your merge will show images being built and published.
+    - Alternatively, wait for a new image version to be listed in Container Registry.
+- Once new images are published and automatically tagged as `latest` you can continue.
+- Merge the second PR (2) updating everything besides Dockerfiles into main in magic-modules.
+- Immediately afterwards, merge the PR that updates go.mod in TGC (3).
+    - (3) needs to be merged in time for when automation triggered by merging (2) syncs code with TGC.
+- Similarly, merge other PRs updating the EAP provider and other downstreams.
+
+Monitor the CI triggered by merging (2) and make sure it gets through all steps that sync with the downstreams.
+
+Afterwards it would be good to monitor merging of the next PR to ensure everything behaves as expected.
 
 </details>
 

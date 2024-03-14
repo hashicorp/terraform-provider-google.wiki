@@ -86,7 +86,7 @@ The third PR will update the code that uses the containers made from the Dockerf
 
 Don't merge this PR yet, see the section on merge order below.
 
-**3) Updates to go.mod files not controlled by GoogleCloudPlatform/magic-modules : GoogleCloudPlatform/terraform-google-conversion **
+**3) Updates to go.mod files not controlled by GoogleCloudPlatform/magic-modules : GoogleCloudPlatform/terraform-google-conversion**
 
 We need a PR to update go.mod and go.sum in [terraform-google-conversion](https://github.com/GoogleCloudPlatform/terraform-google-conversion):
 - Create a new branch in GoogleCloudPlatform/terraform-google-conversion or your fork
@@ -98,7 +98,7 @@ Don't merge this PR yet, see the section on merge order below.
 
 This PR is necessary because the go.mod and go.sum files of TGC aren't controlled by magic-modules. See this issue for details: https://github.com/hashicorp/terraform-provider-google/issues/17480
 
-**4) Updates to go.mod files not controlled by GoogleCloudPlatform/magic-modules : EAP and any other downstreams from Magic Modules **
+**4) Updates to go.mod files not controlled by GoogleCloudPlatform/magic-modules : EAP and any other downstreams from Magic Modules**
 
 I don't know details about these repositories and any quirks in how their go.mod and Go versions are managed. These PRs are likely to be in the same class as the TGC PR above.
 

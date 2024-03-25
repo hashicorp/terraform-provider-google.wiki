@@ -8,7 +8,7 @@ Releases are run by the Bug Onduty, releasing the prior BOD's tag on the Monday 
 
 ## On Monday
 
-1. Ensure that you do this before 12:00pm PST. If you don't, make the release the next day.
+1. Ensure that you do this before 12:00pm PST. If you don't, confirm whether we have someone from HashiCorp around to support in case something goes wrong. If not, make the release the next day.
 1. Confirm that the release branches are ready and the changelogs are merged - last week's onduty should have created them.
     * Check that the latest commit SHA on the release branch matches the TeamCity build number for the Tuesday night (Wednesday morning) run
     * Check the style of the changelog (the [On Wednesday section](https://github.com/hashicorp/terraform-provider-google/wiki/Release-Process#on-wednesday) has a bullet point with common violations to look for)

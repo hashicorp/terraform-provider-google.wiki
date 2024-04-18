@@ -50,9 +50,9 @@ Regressions and incidents should not generally block the next minor release. If 
 
 Note: In general, patches cut past midday Thursday are rare, and should be cherrypicked into the minor release rather than patched.
 
-## Reading TeamCity results (WIP)
+## Reading TeamCity results
 
-1. Go to the "Change Log" page for the provider ([GA](https://hashicorp.teamcity.com/project/TerraformProviders_Google_NightlyTests?projectTab=changeLog&showFiles=false&showGraph=true&showBuilds=true#all-projects), [Beta](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleBeta_NightlyTests?projectTab=changeLog&showFiles=false&showGraph=true&showBuilds=true#all-projects)) and select the target commit based on the merge date (circled). Click on the commit SHA on the right side of the row (arrow):
+1. Go to the "Change Log" page for the provider ([GA](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_NIGHTLYTESTS?projectTab=changeLog&showFiles=false&showGraph=true&showBuilds=true#all-projects), [Beta](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_BETA_NIGHTLYTESTS?projectTab=changeLog&showFiles=false&showGraph=true&showBuilds=true#all-projects)) and select the target commit based on the merge date (circled). Click on the commit SHA on the right side of the row (arrow):
 ![image](https://github.com/hashicorp/terraform-provider-google/assets/2080520/4f7ed5e3-ced4-4aba-894c-a0d31e7a0567)
 
 1. Click "Problems and Tests" on the page that you navigated to. Verify that the start of the "Revision" value and the short SHA from the build match:

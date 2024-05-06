@@ -41,7 +41,7 @@ Releases are run by the Bug Onduty, releasing the prior BOD's tag on the Monday 
 ## On Wednesday
 
 1. Identify the commit SHA used by the builds from this morning, for both TPG and TPGB.
-   - To do this, navigate to the [GA](https://hashicorp.teamcity.com/project/TerraformProviders_Google_NightlyTests) and [Beta](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleBeta_NightlyTests) providers' nightly test projects in TeamCity Cloud.
+   - To do this, navigate to the [GA](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_NIGHTLYTESTS?mode=builds) and [Beta](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_BETA_NIGHTLYTESTS?mode=builds) providers' nightly test projects in TeamCity Cloud.
    - Click on any of the package build configurations listed in a project to view its past builds.
    - Find the build that was triggered on today's date.
    - The commit SHA tested in the nightly tests for that provider can be found by either of these methods:

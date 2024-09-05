@@ -123,11 +123,12 @@ For both `google` and `google-beta` as appropriate, prior to creating the change
 
 1. Identify the Git SHA of the commit you intend to include
 1. Run `git cherry-pick {{sha}}`
-1. Verify that the entry was added to the changelog correctly
+1. Add an appropriate changelog entry in CHANGELOG.md, or verify that the entry was already added
 1. Determine the appropriate set of tests to run. As a general rule-of-thumb, consider the following categories. In the case of ambiguities, more testing should be preferred.
     1. If the change impacts provider-wide files like common helper functions, provider.go/config.go (other than resource registrations), resources referenced across services like `google_compute_instance` and `google_storage_bucket`, etc., run tests against the whole provider. 
     1. If the change impacts multiple resources in a service, the central resource in a service (i.e. `google_cloud_run_service` in Cloud Run), or a reference value run tests against the entire service.
     1. If the change impacts a single resource file, run tests against the resource.
+1. For running tests in TeamCity, use the `Upstream MM Testing` project to run a custom build (use `refs/heads/release-X.Y.Z` as the build branch; adjust the TEST_PREFIX parameter as needed)
 1. Next week, ensure that the entry is removed from the changelog. Responsibility falls on the cherrypicker.
 
 # Backports

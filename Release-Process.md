@@ -154,8 +154,13 @@ Releasing a backport immediately before another major release is especially dang
 
 ## Cutting a backport
 
-1. Create a `release-X.Y.Z+1` based off the last release in the major release series.
-2. Apply the backported commit with `git cherry-pick {{SHA}}` based off of the merged commit on `main`.
-3. Add an appropriate changelog. Add a note including which future release includes the fix. eg: `2.20.3 is a backport release, and some changes will not appear in 3.X series releases until 3.11.0.`.
-4. Update the upgrade guide for that release with the same note.
-5. When releasing a backport to `2.20.X`, replace `PROTOCOL_VERSION` and `PROTOCOL_VERSIONS` in `/tcrelease` with `PROTOCOL_VERSION=4 PROTOCOL_VERSIONS="4.0, 5.0"` (the space between 4.0, 5.0 is very important!)
+For both `google` and `google-beta` as appropriate:
+
+1. Checkout the `release-X.Y.Z` branch of the last release in the major release series.
+1. Create a new `release-X.Y.Z+1` branch.
+1. Cherrypick the change to the new branch by following [Making a cherrypick](https://github.com/hashicorp/terraform-provider-google/wiki/Release-Process#making-a-cherrypick).
+1. Be sure to add a `NOTES` entry to the changelog mentioning which future release includes the fix. eg: `2.20.3 is a backport release, and some changes will not appear in 3.X series releases until 3.11.0.`.
+1. If there is a breaking change, update the upgrade guide for that release with the same note.
+1. Commit the changes and push the new branch to be reviewed by a team member.
+1. Run the release process following [On Monday](https://github.com/hashicorp/terraform-provider-google/wiki/Release-Process#on-monday), except you will not need to update `main` at the end.
+1. Fix up the release notes for your release: you might need to remove a large chunk of changelog history.

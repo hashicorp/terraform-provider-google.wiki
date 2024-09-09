@@ -22,7 +22,7 @@ The current schedule can be [viewed in PagerDuty](https://hashicorp-google.pager
 ## Daily responsibilities
 
 * Check nightly test runs for new issues that would block the next release or currently cut release and resolve them
-    * Nightly tests* can be found here: [GA](https://hashicorp.teamcity.com/project/TerraformProviders_Google_NightlyTests), [Beta](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleBeta_NightlyTests)
+    * Nightly tests* can be found here: [GA](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_NIGHTLYTESTS?branch=%3Cdefault%3E&mode=builds) and [Beta](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_BETA_NIGHTLYTESTS?branch=%3Cdefault%3E&mode=builds)
     * For failures that will block cutting the next release, resolve them on main by fixing forward or rolling back changes as appropriate
     * For failures that will block the currently cut release from going out, evaluate [cherrypicking](https://github.com/hashicorp/terraform-provider-google/wiki/Release-Process#cherrypicking) them
 * Resolve (for services without `service/` labels) or label (for services with `service/` labels) failures in the nightly test results
@@ -52,7 +52,7 @@ Note: In general, patches cut past midday Thursday are rare, and should be cherr
 
 ## Reading TeamCity results
 
-1. Go to the "Change Log" page for the provider ([GA](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_NIGHTLYTESTS?projectTab=changeLog&showFiles=false&showGraph=true&showBuilds=true#all-projects), [Beta](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_BETA_NIGHTLYTESTS?projectTab=changeLog&showFiles=false&showGraph=true&showBuilds=true#all-projects)) and select the target commit based on the merge date (circled). Click on the commit SHA on the right side of the row (arrow):
+1. Go to the "Change Log" page for the provider ([GA](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_NIGHTLYTESTS?projectTab=changeLog&showFiles=false&showGraph=true&showBuilds=true&branch=%3Cdefault%3E#all-projects), [Beta](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_BETA_NIGHTLYTESTS?projectTab=changeLog&showFiles=false&showGraph=true&showBuilds=true&branch=%3Cdefault%3E#all-projects)) and select the target commit based on the merge date (circled). Click on the commit SHA on the right side of the row (arrow):
 ![image](https://github.com/hashicorp/terraform-provider-google/assets/2080520/4f7ed5e3-ced4-4aba-894c-a0d31e7a0567)
 
 1. Click "Problems and Tests" on the page that you navigated to. Verify that the start of the "Revision" value and the short SHA from the build match:

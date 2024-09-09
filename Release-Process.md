@@ -41,12 +41,15 @@ Releases are run by the Bug Onduty, releasing the prior BOD's tag on the Monday 
 ## On Wednesday
 
 1. Identify the commit SHA used by the builds from this morning, for both TPG and TPGB.
-   - To do this, navigate to the [GA](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_NIGHTLYTESTS?mode=builds) and [Beta](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_BETA_NIGHTLYTESTS?mode=builds) providers' nightly test projects in TeamCity Cloud.
+   - To do this, navigate to the [GA](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_NIGHTLYTESTS?branch=%3Cdefault%3E&mode=builds) and [Beta](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_BETA_NIGHTLYTESTS?branch=%3Cdefault%3E&mode=builds) providers' nightly test projects in TeamCity Cloud.
+       - Note: As of Sept'24 the nightly test builds run off `refs/heads/nightly-test` instead of main.
+           - This branch is recreated each night. For more info see [this PR.](https://github.com/GoogleCloudPlatform/magic-modules/pull/10785)
    - Click on any of the package build configurations listed in a project to view its past builds.
    - Find the build that was triggered on today's date.
    - The commit SHA tested in the nightly tests for that provider can be found by either of these methods:
       - Looking at the build's id ; all builds triggered in nightly tests set their id as the shortened version of the commit SHA
       - Clicking on the build and searching for "build.vcs.number" in the Parameters tab
+      - Note: The `refs/heads/nightly-test` branch is empty, so the commit SHA will match the base commit from main branch that you need when making release branches later.
 1. For each repository, run the following release-cutting script, filling in values as appropriate.
 
 ```

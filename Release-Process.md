@@ -41,7 +41,7 @@ Releases are run by the Bug Onduty, releasing the prior BOD's tag on the Monday 
 ## On Wednesday
 
 1. Identify the commit SHA used by the builds from this morning, for both TPG and TPGB.
-   - To do this, navigate to the [GA](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_NIGHTLYTESTS?branch=%3Cdefault%3E&mode=builds) and [Beta](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_BETA_NIGHTLYTESTS?branch=%3Cdefault%3E&mode=builds) providers' nightly test projects in TeamCity Cloud.
+   - To do this, navigate to the [GA](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_NIGHTLYTESTS?branch=refs%2Fheads%2Fnightly-test&mode=builds) and [Beta](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_BETA_NIGHTLYTESTS?branch=refs%2Fheads%2Fnightly-test&mode=builds) providers' nightly test projects in TeamCity Cloud.
        - Note: As of Sept'24 the nightly test builds run off `refs/heads/nightly-test` instead of main.
            - This branch is recreated each night. For more info see [this PR.](https://github.com/GoogleCloudPlatform/magic-modules/pull/10785)
    - Click on any of the package build configurations listed in a project to view its past builds.

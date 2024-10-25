@@ -82,17 +82,7 @@ Using this commit is necessary to get a version that supports the `-no-note-labe
 
 Note: If you see the following error: `zsh: command not found: changelog-gen`, make sure to change the shell from `zsh` to `bash`.
 
-3. We want to be reasonably confident that new releases are not introducing new bugs. Go through every test failure in the nightly builds for both GA and Beta:
-   - To see all test failures for a given nightly test run:
-      - Look at the Change Log tab for a given project ([GA Change Log](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_NIGHTLYTESTS?projectTab=changeLog&branch=refs%2Fheads%2Fnightly-test&showFiles=false&showBuilds=true&showGraph=true), [Beta Change Log](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_BETA_NIGHTLYTESTS?projectTab=changeLog&branch=refs%2Fheads%2Fnightly-test&showFiles=false&showBuilds=true&showGraph=true)) and find the commit used to cut the release for that provider. Click on the commit SHA and navigate to the `Problems & Tests` tab on the new page. The page will list all test failures linked to that change.
-   - In general, failing tests will fall into the following categories:
-      - **Old bugs / test failures.** These are tests which have been failing consistently with the same error since prior to the previous release. Search for the test name (and/or error message and/or resource) in [Issues](https://github.com/hashicorp/terraform-provider-google/issues) and create an issue if none exists. Label as a bug if the underlying behavior is also broken, and as a "test failure" otherwise.
-      - **Flakey tests.** These are tests which have been failing occasionally with the same error (or set of errors) for some time. It could be an issue with the test code, an inconsistent API response, or a quota issue. Search for the test name (and/or error message and/or resource) in [Issues](https://github.com/hashicorp/terraform-provider-google/issues) and create an issue if none exists. If you're not sure if a test is flakey, try to get it to pass in CI / locally. Label as "test failure"
-      - **New bugs.** This is a test which you can confirm is failing due to a change in behavior that is new to this release, including non-destructive permadiffs. The preferred action to take is:
-        1. Revert the change(s) on the release branch in TPG and TPGB.
-        2. Revert the change(s) in magic-modules. For the release note, set `Revert: <release note from reverted PR>` to ensure that the revert will be caught during changelog review.
-           - Notify the reverted PR's author about the revert and ask them to resend the PR with a fix for the bug.
-        3. Manually run TPB/TPGB tests in TeamCity that are potentially impacted by any reverts.
+3. We want to be reasonably confident that new releases are not introducing new bugs. [Triage the nightly test run failures](https://github.com/hashicorp/terraform-provider-google/wiki/Release-Process#triage-nightly-test-failures) for the release commit.
 1. Update the CHANGELOG as needed
    - Ask the team if you have questions about any of their changelogs
    - The generated changelog will have a section at the top for PRs it doesn’t know what to do with, which is any PR without the “changelog: no-release-note” label and without a release note or with an unrecognised release note type

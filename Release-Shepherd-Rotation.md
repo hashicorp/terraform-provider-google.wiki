@@ -21,7 +21,7 @@ The current schedule can be [viewed in PagerDuty](https://hashicorp-google.pager
 
 ## Daily responsibilities
 
-* [Triage nightly test failures](#triage-nightly-test-failures] for the previous night
+* [Triage nightly test failures](#triage-nightly-test-failures) for the previous night
 * Resolve test failure tickets for service/terraform (or opportunistically for other services if you can identify high-impact / low effort fixes)
 * Check 2-3 recent PRs for unrelated or recurrent VCR failures and resolve them, filing a [`test-failure`](https://github.com/hashicorp/terraform-provider-google/issues/new?assignees=&labels=test+failure&projects=&template=10_test_failure.md&title=Failing+test%28s%29%3A+TestAccWhatever) issue if you are unable to.
 * If other responsibilities have been addressed, find old [`bug`](https://github.com/hashicorp/terraform-provider-google/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3Abug) or [`persistent-bug`](https://github.com/hashicorp/terraform-provider-google/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3Apersistent-bug+) issues and resolve them.

@@ -21,14 +21,29 @@ The current schedule can be [viewed in PagerDuty](https://hashicorp-google.pager
 
 ## Daily responsibilities
 
-* Check nightly test runs for new issues that would block the next release or currently cut release and resolve them
-    * Nightly tests* can be found here: [GA](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_NIGHTLYTESTS?branch=refs%2Fheads%2Fnightly-test&mode=builds) and [Beta](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_BETA_NIGHTLYTESTS?branch=refs%2Fheads%2Fnightly-test&mode=builds)
-    * For failures that will block cutting the next release, resolve them on main by fixing forward or rolling back changes as appropriate
-    * For failures that will block the currently cut release from going out, evaluate [cherrypicking](https://github.com/hashicorp/terraform-provider-google/wiki/Release-Process#cherrypicking) them
-* Resolve (for services without `service/` labels) or label (for services with `service/` labels) failures in the nightly test results
-    * If you're unable to resolve an issue, file a [`test-failure`](https://github.com/hashicorp/terraform-provider-google/issues/new?assignees=&labels=test+failure&projects=&template=10_test_failure.md&title=Failing+test%28s%29%3A+TestAccWhatever) issue. 
+* [Triage nightly test failures](#triage-nightly-test-failures] for the previous night
+* Resolve test failure tickets for service/terraform (or opportunistically for other services if you can identify high-impact / low effort fixes)
 * Check 2-3 recent PRs for unrelated or recurrent VCR failures and resolve them, filing a [`test-failure`](https://github.com/hashicorp/terraform-provider-google/issues/new?assignees=&labels=test+failure&projects=&template=10_test_failure.md&title=Failing+test%28s%29%3A+TestAccWhatever) issue if you are unable to.
 * If other responsibilities have been addressed, find old [`bug`](https://github.com/hashicorp/terraform-provider-google/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3Abug) or [`persistent-bug`](https://github.com/hashicorp/terraform-provider-google/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3Apersistent-bug+) issues and resolve them.
+
+## Triage nightly test failures
+
+Go through every test failure in the nightly builds for both GA and Beta:
+
+To see all test failures for a nightly test run, look at the `Change Log` tab for the project:
+
+- ([GA Change Log](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_NIGHTLYTESTS?projectTab=changeLog&branch=refs%2Fheads%2Fnightly-test&showFiles=false&showBuilds=true&showGraph=true)
+- [Beta Change Log](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_BETA_NIGHTLYTESTS?projectTab=changeLog&branch=refs%2Fheads%2Fnightly-test&showFiles=false&showBuilds=true&showGraph=true))
+
+Find the commit you want to triage. Click on the commit SHA and navigate to the `Problems & Tests` tab on the new page. The page will list all test failures linked to that change.
+
+- Search for the test name (and/or error message and/or resource) in [Issues](https://github.com/hashicorp/terraform-provider-google/issues) and create an issue if none exists.
+  - Set percentile labels based on how frequently the test is failing. `test-failure-100` for consistent failures (at least 3 days in a row & not flakey), `test-failure-50` for 50%-99% failure rate, `test-failure-10` for 10%-49%, and `test-failure-0` for 0%-9%. This will be used to analyze & prioritize the test failure.
+  - In the "Affected resources" section, put the resource _under test_ rather than the resource where the failure originated. This is because the responsibility for resolving the test failure falls on the team that owns the resource under test.
+  - After creation, wait a moment and remove the `forward/review` label.
+- Mark the test failure on TeamCity as "investigating..." and add a link to the created issue in the comment section.
+
+For tests which started failing since the last release cut, take a closer look to confirm whether the cause is a change in the provider.  New bugs (including non-destructive permadiffs) should be handled per the Incident Response Policy.
 
 ## FAQ
 

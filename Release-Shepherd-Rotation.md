@@ -32,8 +32,8 @@ Go through every test failure in the nightly builds for both GA and Beta:
 
 To see all test failures for a nightly test run, look at the `Change Log` tab for the project:
 
-- ([GA Change Log](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_NIGHTLYTESTS?projectTab=changeLog&branch=refs%2Fheads%2Fnightly-test&showFiles=false&showBuilds=true&showGraph=true)
-- [Beta Change Log](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_BETA_NIGHTLYTESTS?projectTab=changeLog&branch=refs%2Fheads%2Fnightly-test&showFiles=false&showBuilds=true&showGraph=true))
+- [GA Change Log](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_NIGHTLYTESTS?projectTab=changeLog&branch=refs%2Fheads%2Fnightly-test&showFiles=false&showBuilds=true&showGraph=true)
+- [Beta Change Log](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_BETA_NIGHTLYTESTS?projectTab=changeLog&branch=refs%2Fheads%2Fnightly-test&showFiles=false&showBuilds=true&showGraph=true)
 
 Find the commit you want to triage. Click on the commit SHA and navigate to the `Problems & Tests` tab on the new page. The page will list all test failures linked to that change.
 

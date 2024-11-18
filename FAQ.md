@@ -127,4 +127,25 @@ Afterwards it would be good to monitor merging of the next PR to ensure everythi
 
 </details>
 
+<details>
+  <summary><h3>What acceptance tests should be skipped during VCR testing?</h3></summary>
 
+Our VCR testing system allows tests to run in 'RECORDING' mode where HTTP requests and responses are recorded to file during a test run, and tests can be re-run in 'REPLAYING' mode so that they don't interact with GCP APIs and instead only use recorded information. This process is based on a fundamental requirement that all HTTP traffic goes via a single HTTP client, as that client manages the recording and replaying process.
+
+For the VCR system to be truly broken there would need to be code changes to the provider/VCR utils code that cases the problem. One case of this in the past was when muxing was added to the provider and this caused the provider to use multiple HTTP clients internally. This results in VCR failures (i.e. `Requested interaction not found` errors during REPLAYING mode) because HTTP traffic is no longer travelling via a single client, so RECORDING mode can only record an incomplete dataset. This was the problem identified in this issue: https://github.com/hashicorp/terraform-provider-google/issues/14158
+
+Besides that, VCR has some other quirks that mean that tests may not behave as you expected. In those cases you will want to disable VCR mode:
+
+| Expectation    | What can break this expectation | How to address it |
+| -------------- | ------------------------------- | ----------------- |
+| "No HTTP traffic is going to GCP APIs at all in VCR REPLAYING mode"  | If you use [ExternalProviders](https://pkg.go.dev/github.com/hashicorp/terraform-plugin-testing@v1.5.1/helper/resource#TestCase.ExternalProviders) to pull in a previous version of the Google provider (e.g. to compare behaviour before/after a change) then the provider accessed via ExternalProviders will not use VCR recordings | If using ExternalProviders is necessary, you should skip the test in VCR. This will avoid API calls in situations like tests running on PRs.|
+| "No HTTP traffic is happening at all when using VCR REPLAYING mode! I can run them in an air-gapped environment" | Some acceptance tests include code that uses client libraries to interact with GCP before the provider is even used, e.g. functions for bootstrapping resources. That code will raise errors if they're unable to run. Also, the provider is going to interact with GCP outside of provisioning resources, e.g. interacting with the Security Token Service API to get tokens from credentials the provider is configured with. | Running acceptance tests in a truly zero-internet traffic way isn't possible. |
+| "My acceptance test should be fine using multiple aliased providers"    | Sadly, this is not the case. The VCR system works by caching how a provider is configured for a given test and reusing that data repeatedly. This means that configuring the provider in different ways during the same acceptance test is impossible; the first way the provider is configured will be reused for all aliases regardless of their inputs via different provider blocks. See https://github.com/hashicorp/terraform-provider-google/issues/20019    | Skip the acceptance test in VCR is using multiple aliases is necessary for what you are testing |
+
+Expectation:
+
+
+* Multiple providers are used in an acceptance test:
+    * The testing framework allows ExternalProviders to be used in tests, and this is used to  (opposite of 'external' is the [ProviderFactories](https://pkg.go.dev/github.com/hashicorp/terraform-plugin-testing@v1.5.1/helper/resource#TestCase.ProtoV5ProviderFactories) fi
+
+</details>

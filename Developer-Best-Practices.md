@@ -118,13 +118,25 @@ Computed fields will always match between the two states that are compared, so i
 
 ### Sweepers
 
-Certain circumstances (panics, failed deletes, etc.) will leave behind dangling resources. These are bad: they often cost money to keep present and they often lead to quota failures in future test runs. Sweepers run before and after every test suite run in CI, and are used to delete all resources of a given type from the test project. Sweepers can be added in the tests for a given resource by adding an `init()` function that contains a call to `resource.AddTestSweepers(...)`. Sweepers should be added when possible.
+Certain circumstances (panics, failed deletes, etc.) will leave behind dangling resources because the post-test destroy action doesn't run successfully or is interrupted.
+
+Running provider tests often can lead to dangling test resources caused by test failures. Terraform has a capability to run [Sweepers](https://www.terraform.io/docs/extend/testing/acceptance-tests/sweepers.html) which can go through and delete resources. In TPG, sweepers mainly:
+1. List every resource in a project of a specific kind
+2. Iterate through the list and determine if a resource is [sweepable](https://github.com/GoogleCloudPlatform/magic-modules/blob/master/mmv1/third_party/terraform/utils/gcp_sweeper_test.go#L46)
+3. If sweepable, delete the resource
 
 Sweepers run by using the -sweep and -sweep-run TESTARGS flags:
 ```
 make testacc TEST=./google/sweeper TESTARGS='-sweep=us-central1 -sweep-run=<sweeper-name-here>'
 ```
 
+Sweepers can be added in the tests for a given resource by adding an `init()` function that contains a call to `resource.AddTestSweepers(...)`. Sweepers should be added when possible.
+
+#### Sweepers in CI
+
+Sweepers run after the nightly tests finish. There are 'Service Sweeper' builds that sweep away all 'sweepable' resources in a given test project in GCP. There are sweepers for the [GA nightly test project](https://hashicorp.teamcity.com/buildConfiguration/TerraformProviders_GoogleCloud_GOOGLE_NIGHTLYTESTS_SERVICE_SWEEPER?mode=builds), [Beta nightly test project](https://hashicorp.teamcity.com/buildConfiguration/TerraformProviders_GoogleCloud_GOOGLE_BETA_NIGHTLYTESTS_SERVICE_SWEEPER?mode=builds), and [VCR project](https://hashicorp.teamcity.com/buildConfiguration/TerraformProviders_GoogleCloud_GOOGLE_MMUPSTREAMTESTS_SERVICE_SWEEPER__CRON?mode=builds) ([this similar looking build](https://hashicorp.teamcity.com/buildConfiguration/TerraformProviders_GoogleCloud_GOOGLE_MMUPSTREAMTESTS_SERVICE_SWEEPER__MANUAL?mode=builds) is used to test changes to sweeper code from the upstream repo).  Service sweepers sweep everything EXCEPT projects, which is achieved by setting the environment variable SKIP_PROJECT_SWEEPER=1.
+
+Projects are swept by a special [project sweeper build](https://hashicorp.teamcity.com/buildConfiguration/TerraformProviders_GoogleCloud_PROJECT_SWEEPER_PROJECT_SWEEPER?mode=builds) that only runs once all other builds have completed. This ensures that no running acceptance tests are affected by the sweeper.
 
 ### Unit Tests
 

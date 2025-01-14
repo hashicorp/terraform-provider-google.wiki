@@ -12,7 +12,7 @@ Releases are run by the Bug Onduty, releasing the prior BOD's tag on the Monday 
 1. Confirm that the release branches are ready and the changelogs are merged - last week's onduty should have created them.
     * Check that the latest commit SHA on the release branch matches the TeamCity build number for the Tuesday night (Wednesday morning) run
     * Check the style of the changelog (the [On Wednesday section](https://github.com/hashicorp/terraform-provider-google/wiki/Release-Process#on-wednesday) has a bullet point with common violations to look for)
-    * Merge the changelog PRs
+    * Merge the changelog PRs (you can bypass branch protections to do this, a review from hashicorp/tf-eco-hybrid-cloud is not required)
 1. Kick off the release process for TPG, substituting your remote name for the provider repo if it is not `upstream`, typically `origin`
     * `git pull upstream --tags`
     * `git checkout release-X.Y.Z`

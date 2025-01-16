@@ -82,7 +82,7 @@ Using this commit is necessary to get a version that supports the `-no-note-labe
 
 Note: If you see the following error: `zsh: command not found: changelog-gen`, make sure to change the shell from `zsh` to `bash`.
 
-3. We want to be reasonably confident that new releases are not introducing new bugs. [Triage the nightly test run failures](https://github.com/hashicorp/terraform-provider-google/wiki/Release-Process#triage-nightly-test-failures) for the release commit.
+3. We want to be reasonably confident that new releases are not introducing new bugs. [Triage the nightly test run failures](https://github.com/hashicorp/terraform-provider-google/wiki/Release-Shepherd-Rotation#triage-nightly-test-failures) for the release commit.
 1. Update the CHANGELOG as needed
    - Ask the team if you have questions about any of their changelogs
    - The generated changelog will have a section at the top for PRs it doesn’t know what to do with, which is any PR without the “changelog: no-release-note” label and without a release note or with an unrecognised release note type

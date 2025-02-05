@@ -4,13 +4,13 @@ The `google` and `google-beta` providers release new minor versions approximatel
 
 # Running a release
 
-Releases are run by the Bug Onduty, releasing the prior BOD's tag on the Monday of their BOD week, and creating a new tag for the next week on Wednesday.
+Releases are run by the Bug Onduty, releasing the prior BOD's tag on the Monday of their BOD week, and creating a new tag for the next week on Thursday.
 
 ## On Monday
 
 1. Ensure that you do this before 12:00pm PST. If you don't, confirm whether we have someone from HashiCorp around to support in case something goes wrong. If not, make the release the next day.
 1. Confirm that the release branches are ready and the changelogs are merged - last week's onduty should have created them.
-    * Check that the latest commit SHA on the release branch matches the TeamCity build number for the Tuesday night (Wednesday morning) run
+    * Check that the latest commit SHA on the release branch matches the TeamCity build number for the Wednesday night (Thursday morning) run
     * Check the style of the changelog (the [On Wednesday section](https://github.com/hashicorp/terraform-provider-google/wiki/Release-Process#on-wednesday) has a bullet point with common violations to look for)
     * Merge the changelog PRs (you can bypass branch protections to do this, a review from hashicorp/tf-eco-hybrid-cloud is not required)
 1. Kick off the release process for TPG, substituting your remote name for the provider repo if it is not `upstream`, typically `origin`
@@ -38,7 +38,7 @@ Releases are run by the Bug Onduty, releasing the prior BOD's tag on the Monday 
     * The newly released header will need the correct release date. ex: `## 3.18.0 (April 20, 2020)`
     * The top of the changelog should have the next unreleased version as a heading. ex: `## 3.19.0 (Unreleased)`
 
-## On Wednesday
+## On Thursday
 
 1. Identify the commit SHA used by the builds from this morning, for both TPG and TPGB.
    - To do this, navigate to the [GA](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_NIGHTLYTESTS?branch=refs%2Fheads%2Fnightly-test&mode=builds) and [Beta](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_BETA_NIGHTLYTESTS?branch=refs%2Fheads%2Fnightly-test&mode=builds) providers' nightly test projects in TeamCity Cloud.

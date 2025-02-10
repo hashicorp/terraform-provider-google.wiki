@@ -148,6 +148,8 @@ Releasing a backport immediately before another major release is especially dang
 
 ## Cutting a backport
 
+NOTE: Even if a backport is beta-only, we should make a no-op GA release to ensure that the provider version numbers stay in lockstep. This will prevent skipped version numbers or skew between the version where changes are available in the case of multiple backports.
+
 For both `google` and `google-beta` as appropriate:
 
 1. Checkout the `release-X.Y.Z` branch of the last release in the major release series.

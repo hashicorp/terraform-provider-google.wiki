@@ -4,14 +4,14 @@ The `google` and `google-beta` providers release new minor versions approximatel
 
 # Running a release
 
-Releases are run by the Bug Onduty, releasing the prior BOD's tag on the Monday of their BOD week, and creating a new tag for the next week on Thursday.
+Releases are run by the [Release Shepherd Rotation](https://github.com/hashicorp/terraform-provider-google/wiki/Release-Shepherd-Rotation).
 
-## On Monday
+## On Tuesday
 
 1. Ensure that you do this before 12:00pm PST. If you don't, confirm whether we have someone from HashiCorp around to support in case something goes wrong. If not, make the release the next day.
 1. Confirm that the release branches are ready and the changelogs are merged - last week's onduty should have created them.
-    * Check that the latest commit SHA on the release branch matches the TeamCity build number for the Wednesday night (Thursday morning) run
-    * Check the style of the changelog (the [On Thursday section](https://github.com/hashicorp/terraform-provider-google/wiki/Release-Process#on-thursday) has a bullet point with common violations to look for)
+    * Check that the latest commit SHA on the release branch matches the TeamCity build number for the Thursday night (Wednesday morning) run
+    * Check the style of the changelog (the [On Friday section](https://github.com/hashicorp/terraform-provider-google/wiki/Release-Process#on-friday) has a bullet point with common violations to look for)
     * Merge the changelog PRs (you can bypass branch protections to do this, a review from hashicorp/tf-eco-hybrid-cloud is not required)
 1. Kick off the release process for TPG, substituting your remote name for the provider repo if it is not `upstream`, typically `origin`
     * `git pull upstream --tags`
@@ -38,7 +38,7 @@ Releases are run by the Bug Onduty, releasing the prior BOD's tag on the Monday 
     * The newly released header will need the correct release date. ex: `## 3.18.0 (April 20, 2020)`
     * The top of the changelog should have the next unreleased version as a heading. ex: `## 3.19.0 (Unreleased)`
 
-## On Thursday
+## On Friday
 
 1. Identify the commit SHA used by the builds from this morning, for both TPG and TPGB.
    - To do this, navigate to the [GA](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_NIGHTLYTESTS?branch=refs%2Fheads%2Fnightly-test&mode=builds) and [Beta](https://hashicorp.teamcity.com/project/TerraformProviders_GoogleCloud_GOOGLE_BETA_NIGHTLYTESTS?branch=refs%2Fheads%2Fnightly-test&mode=builds) providers' nightly test projects in TeamCity Cloud.
@@ -98,7 +98,7 @@ Note: If you see the following error: `zsh: command not found: changelog-gen`, m
    - Make sure to only include beta-only release notes in the terraform-provider-google-beta CHANGELOG
      - When you do include them, remove `(beta)` from the end of any beta-only release notes
 1. Double-check for semver compliance--make sure we’re not accidentally releasing breaking changes as part of a minor release, etc.
-1. Send the PR against the release branch to the team, allowing them to review the changelog. Ensure that you respond to comments and merge it before Friday so that the release shepherd next week is not delayed.
+1. Send the PR against the release branch to the team, allowing them to review the changelog. Ensure that you respond to comments and merge it before Monday so that the release shepherd is not delayed.
 
 # Cherrypicking
 

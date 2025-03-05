@@ -6,16 +6,21 @@ The current schedule can be [viewed in PagerDuty](https://hashicorp-google.pager
 
 ### Monday morning
 
+* If **last Friday** was a US holiday:
+  * Cut the release for next week: https://github.com/hashicorp/terraform-provider-google/wiki/Release-Process#on-friday
+
+### Tuesday morning
+
 * Check the [release history](https://github.com/hashicorp/terraform-provider-google/releases) for any patch releases and confirm they have been cherrypicked or handled
   * Rarely, changes will already be present in the release branch (i.e. due to early patch releases) or won't make sense to migrate forward. In these cases, confirm explicitly with last week's oncall that they've been handled and that the new release will not regress.
-* Run the release based on last week's shepherd's release cut: https://github.com/hashicorp/terraform-provider-google/wiki/Release-Process#on-monday
+* Run the release based on last week's shepherd's release cut: https://github.com/hashicorp/terraform-provider-google/wiki/Release-Process#on-tuesday
 
 ### Wednesday midday
 
 * Check recently filed bugs for issues coming from the new release and flag them with the oncall. Evaluate whether a patch release is needed as discussed in the [incident response policy](https://docs.google.com/document/d/1FluXbHKG4lLrm_bNZ70U7oW9QoqI2-HgLN-Ja-WD5fI/edit?resourcekey=0-6VD6wLm6PnWzDwAYWK2GOg).
     * If the oncall has not picked up the issue, you should consider attempting to resolve it.
 
-### Thursday midday
+### Friday midday
 
 * Cut the release for next week: https://github.com/hashicorp/terraform-provider-google/wiki/Release-Process#on-thursday
 

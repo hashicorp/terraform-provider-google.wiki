@@ -128,6 +128,32 @@ Afterwards it would be good to monitor merging of the next PR to ensure everythi
 </details>
 
 <details>
+  <summary><h3> How do I update the TF version used by VCR cassettes?</h3></summary>
+
+Unlike updating the Go version, updating the Terraform version requires 2 PRs within the `magic-modules` repo.
+
+
+**1) Updating the `defaultTerraformCoreVersion` value to the desired Terraform version**
+
+We'll want to apply the version change in the TeamCity projects to have TeamCity builds run tests using the desired version.
+
+The `defaultTerraformCoreVersion` can be found [here](https://github.com/GoogleCloudPlatform/magic-modules/blob/94029cc11a1a92a9b6b0ed58fb843f8aff897b11/mmv1/third_party/terraform/.teamcity/components/constants.kt#L20)
+
+**2) Updating Dockerfiles images to use the desired Terraform version**
+
+In order for future PRs / VCR cassettes use the desired version, two Dockerfiles must be updated.
+
+- Must be changed in [`.ci/containers/go-plus/Dockerfile`](https://github.com/GoogleCloudPlatform/magic-modules/blob/94029cc11a1a92a9b6b0ed58fb843f8aff897b11/.ci/containers/go-plus/Dockerfile#L32)
+- Must be changed in [`.ci/containers/build-environment/Dockerfile`](https://github.com/GoogleCloudPlatform/magic-modules/blob/94029cc11a1a92a9b6b0ed58fb843f8aff897b11/.ci/containers/build-environment/Dockerfile#L20)
+
+**3) Test VCR Cassettes with new version
+
+Testing involves opening a PR and applying a change that triggers a build. This typically can be done by updating the description of a field.
+
+It's worth noting that both steps must be done one after the other. Afterwards PRs will then start to using the desired Terraform version.
+</details>
+
+<details>
   <summary><h3>What acceptance tests should be skipped during VCR testing?</h3></summary>
 
 Our VCR testing system allows tests to run in 'RECORDING' mode where HTTP requests and responses are recorded to file during a test run, and tests can be re-run in 'REPLAYING' mode so that they don't interact with GCP APIs and instead only use recorded information. This process is based on a fundamental requirement that all HTTP traffic goes via a single HTTP client, as that client manages the recording and replaying process.

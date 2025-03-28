@@ -22,7 +22,7 @@ The current schedule can be [viewed in PagerDuty](https://hashicorp-google.pager
 
 ### Friday midday
 
-* Cut the release for next week: https://github.com/hashicorp/terraform-provider-google/wiki/Release-Process#on-thursday
+* Cut the release for next week: https://github.com/hashicorp/terraform-provider-google/wiki/Release-Process#on-friday
 
 ## Daily responsibilities
 

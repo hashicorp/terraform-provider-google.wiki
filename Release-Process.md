@@ -10,7 +10,7 @@ Releases are run by the [Release Shepherd Rotation](https://github.com/hashicorp
 
 1. Ensure that you do this before 12:00pm PST. If you don't, confirm whether we have someone from HashiCorp around to support in case something goes wrong. If not, make the release the next day.
 1. Confirm that the release branches are ready and the changelogs are merged - last week's onduty should have created them.
-    * Check that the latest commit SHA on the release branch matches the TeamCity build number for the Thursday night (Wednesday morning) run
+    * Check that the latest commit SHA on the release branch matches the TeamCity build number for the Thursday night (Friday morning) run
     * Check the style of the changelog (the [On Friday section](https://github.com/hashicorp/terraform-provider-google/wiki/Release-Process#on-friday) has a bullet point with common violations to look for)
     * Merge the changelog PRs (you can bypass branch protections to do this, a review from hashicorp/tf-eco-hybrid-cloud is not required)
 1. Kick off the release process for TPG, substituting your remote name for the provider repo if it is not `upstream`, typically `origin`

@@ -125,9 +125,9 @@ Running provider tests often can lead to dangling test resources caused by test 
 2. Iterate through the list and determine if a resource is [sweepable](https://github.com/GoogleCloudPlatform/magic-modules/blob/master/mmv1/third_party/terraform/utils/gcp_sweeper_test.go#L46)
 3. If sweepable, delete the resource
 
-Sweepers run by using the -sweep and -sweep-run TESTARGS flags:
+Sweepers run by using the -sweep TESTARGS flags:
 ```
-make testacc TEST=./google/sweeper TESTARGS='-sweep=us-central1 -sweep-run=<sweeper-name-here>'
+make testacc TEST=./google/sweeper TESTARGS='-run=TestAccExecuteSweepers/<sweeper-name-here> -sweep=us-central1'
 ```
 
 Sweepers can be added in the tests for a given resource by adding an `init()` function that contains a call to `resource.AddTestSweepers(...)`. Sweepers should be added when possible.

@@ -68,12 +68,14 @@ This step could be separated out to be CI & GHA and 'everything else', but it's 
 
 The third PR will update the code that uses the containers made from the Dockerfiles above:
 - Create a new branch in GoogleCloudPlatform/magic-modules
-- Update the go.mo, go.sum, and .go-version files in the TPG and TPGB downstream repos
+- Update the go.mod, go.sum, and .go-version files in the TPG and TPGB downstream repos
     - Update go.mod in your local clone of hashicorp/terraform-provider-google to contain the new Go version
     - Run `go mod tidy` in the project root to update go.sum
-    - Copy the contents of the updated `go.mod` file into `mmv1/third_party/terraform/go.mod.erb` in magic-modules. Ensure `<% autogen_exception -%>` is still at the top of the file afterwards.
+    - Copy the contents of the updated `go.mod` file into `mmv1/third_party/terraform/go.mod` in magic-modules.
     - Copy the contents of the updated `go.sum` file into `mmv1/third_party/terraform/go.sum` in magic-modules.
     - Edit `mmv1/third_party/terraform/.go-version` to contain the new Go version. Note: this file impacts [the release process](https://github.com/hashicorp/terraform-provider-google/blob/2ccc543412f4266877fe6d7d020431c14d83b08c/.github/workflows/release.yml#L44) and also controls the Go version used in TeamCity to test the provider.
+- Update the go.mod, go.sum files in the GoogleCloudPlatform/terraform-google-conversion (TGC) repo
+    - Update `mmv1/third_party/tgc_next/go.mod` file in magic-modules to contain the new Go version.
 - Update the GitHub Action workflows and other CI files in GoogleCloudPlatform/magic-modules used to test and build the providers
     - This is a case where using a search feature in an IDE will help a lot.
     - See this commit for a list of files, though this will fall out of date with time : https://github.com/GoogleCloudPlatform/magic-modules/pull/10169/commits/ce4773b8b3e946523c5cca1ce14112b1567dddcc
@@ -86,21 +88,10 @@ The third PR will update the code that uses the containers made from the Dockerf
 
 Don't merge this PR yet, see the section on merge order below.
 
-**3) Updates to go.mod files not controlled by GoogleCloudPlatform/magic-modules : GoogleCloudPlatform/terraform-google-conversion**
 
-We need a PR to update go.mod and go.sum in [terraform-google-conversion](https://github.com/GoogleCloudPlatform/terraform-google-conversion):
-- Create a new branch in GoogleCloudPlatform/terraform-google-conversion or your fork
-- Edit the [go.mod file](https://github.com/GoogleCloudPlatform/terraform-google-conversion/blob/main/go.mod) to include the new Go version
-- Run `go mod tidy` to update the go.sum file, given the new Go version
-- Commit those changes using conventional commits, e.g. `chore: update to Go 1.21`. 
+**3) Updates to go.mod files not controlled by GoogleCloudPlatform/magic-modules : EAP and any other downstreams from Magic Modules**
 
-Don't merge this PR yet, see the section on merge order below.
-
-This PR is necessary because the go.mod and go.sum files of TGC aren't controlled by magic-modules. See this issue for details: https://github.com/hashicorp/terraform-provider-google/issues/17480
-
-**4) Updates to go.mod files not controlled by GoogleCloudPlatform/magic-modules : EAP and any other downstreams from Magic Modules**
-
-I don't know details about these repositories and any quirks in how their go.mod and Go versions are managed. These PRs are likely to be in the same class as the TGC PR above.
+I don't know details about these repositories and any quirks in how their go.mod and Go versions are managed. 
 
 
 **Merge order**
@@ -116,8 +107,7 @@ Once you're confident that no other merges will occur, follow these steps:
     - You can find information about this process by looking at Checks running on your merge commit from (1) on main. Cloud Build pipelines triggered by your merge will show images being built and published.
     - Alternatively, wait for a new image version to be listed in Container Registry.
 - Once new images are published and automatically tagged as `latest` you can continue.
-- Merge the PR that updates go.mod in TGC (2).
-- Similarly, merge other PRs updating the EAP provider and other downstreams.
+- Similarly, merge other PRs updating the EAP provider and other downstreams (2).
 - Merge the PR updating everything besides Dockerfiles into main in magic-modules (3).
     - Automation triggered by merging (3) will use code from downstreams when performing syncs. This is why we perform direct updates to downstreams before this merge.
 

@@ -1,6 +1,6 @@
 The Release Shepherd is a 50% rotation that handles making the Terraform Provider Google (TPG) releases (https://github.com/hashicorp/terraform-provider-google/wiki/Release-Process) as well as maintaining test environments to ensure that merging contributions and making releases are as low-friction as possible.
 
-The current schedule can be [viewed in PagerDuty](https://hashicorp-google.pagerduty.com/schedules#POEVHIR).
+The current schedule can be [viewed here](https://docs.google.com/spreadsheets/d/1igwmvv3-LkMRTKndpNOG2I6C9R0fSs7DGBEAkRlOvJ0/edit?usp=sharing). For more information, see [this document](https://docs.google.com/document/d/1YTx81hFuz2m5qRxBW8nwAqx6KLDsmw37arL9K0MZUSM/edit?usp=sharing&resourcekey=0-klYDUacfi9_3S1fNzvQbpg).
 
 ## Once-per-week responsibilities
 

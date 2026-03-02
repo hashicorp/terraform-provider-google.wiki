@@ -27,7 +27,10 @@ The current schedule can be [viewed here](https://docs.google.com/spreadsheets/d
 ## Daily responsibilities
 
 * [Triage nightly test failures](#triage-nightly-test-failures) for the previous night
-* Resolve test failure tickets for service/terraform (or opportunistically for other services if you can identify high-impact / low effort fixes)
+* Resolve test failure tickets
+  * [Terraform team owned tickets](https://github.com/hashicorp/terraform-provider-google/issues?q=is%3Aissue+is%3Aopen+label%3Aservice%2Fterraform+label%3Atest-failure)
+  * [New tickets created in the last 7 days](https://github.com/hashicorp/terraform-provider-google/issues?q=is%3Aissue+is%3Aopen+label%3Atest-failure+created%3A%3E%3D%40today-7d)
+  * Failures for other services if you can identify high-impact / low effort fixes
 * Check 2-3 recent PRs for unrelated or recurrent VCR failures and resolve them, filing a [`test-failure`](https://github.com/hashicorp/terraform-provider-google/issues/new?assignees=&labels=test+failure&projects=&template=10_test_failure.md&title=Failing+test%28s%29%3A+TestAccWhatever) issue if you are unable to.
 * If other responsibilities have been addressed, find old [`bug`](https://github.com/hashicorp/terraform-provider-google/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3Abug) or [`persistent-bug`](https://github.com/hashicorp/terraform-provider-google/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3Apersistent-bug+) issues and resolve them.
 

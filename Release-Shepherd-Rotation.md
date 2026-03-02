@@ -31,10 +31,10 @@ The current schedule can be [viewed here](https://docs.google.com/spreadsheets/d
   * [Terraform team owned tickets](https://github.com/hashicorp/terraform-provider-google/issues?q=is%3Aissue+is%3Aopen+label%3Aservice%2Fterraform+label%3Atest-failure)
   * [New tickets created in the last 7 days](https://github.com/hashicorp/terraform-provider-google/issues?q=is%3Aissue+is%3Aopen+label%3Atest-failure+created%3A%3E%3D%40today-7d)
   * Failures for other services if you can identify high-impact / low effort fixes
-* Check [vcr-nightly run](http://goto.google.com/vcr-nightly-builds) build log from last night:
+* Check [vcr-nightly](http://goto.google.com/vcr-nightly-builds) build log from last night:
   * address failures in recording
   * address recurrent failures in replaying 
-  * file a [`test-failure`](https://github.com/hashicorp/terraform-provider-google/issues/new?assignees=&labels=test+failure&projects=&template=10_test_failure.md&title=Failing+test%28s%29%3A+TestAccWhatever) issue if you are unable to.
+  * file a [`test-failure`](https://github.com/hashicorp/terraform-provider-google/issues/new?assignees=&labels=test+failure&projects=&template=10_test_failure.md&title=Failing+test%28s%29%3A+TestAccWhatever) issue if you are unable to address the failures.
 * If other responsibilities have been addressed, find old [`bug`](https://github.com/hashicorp/terraform-provider-google/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3Abug) or [`persistent-bug`](https://github.com/hashicorp/terraform-provider-google/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3Apersistent-bug+) issues and resolve them.
 
 ## Triage nightly test failures

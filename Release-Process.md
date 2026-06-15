@@ -37,6 +37,7 @@ Releases are run by the [Release Shepherd Rotation](https://github.com/hashicorp
     * The simplest way to make this change is to use the GitHub UI and make a PR against `main`: [TPG changelog](https://github.com/hashicorp/terraform-provider-google/edit/main/CHANGELOG.md) and [TPGB changelog](https://github.com/hashicorp/terraform-provider-google-beta/edit/main/CHANGELOG.md)
     * The newly released header will need the correct release date. ex: `## 3.18.0 (April 20, 2020)`
     * The top of the changelog should have the next unreleased version as a heading. ex: `## 3.19.0 (Unreleased)`
+1. Googlers: Follow [go/terraform-team-import-coverage](https://goto.google.com/terraform-team-import-coverage) to update coverage metrics.
 
 ## On Friday
 
